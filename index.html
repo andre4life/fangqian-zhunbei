@@ -26,8 +26,6 @@ body {
   line-height: 1.6;
   min-height: 100vh;
 }
-
-/* ===== Header ===== */
 .header {
   background: var(--deep-blue);
   color: #fff;
@@ -36,15 +34,7 @@ body {
 }
 .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
 .header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
-
-/* ===== Container ===== */
-.container {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
-/* ===== Tabs ===== */
+.container { max-width: 820px; margin: 0 auto; padding: 16px; }
 .tabs {
   display: flex;
   gap: 0;
@@ -75,8 +65,6 @@ body {
 .tab-btn:hover { background: #F5F7FA; }
 .tab-content { display: none; }
 .tab-content.active { display: block; }
-
-/* ===== Card / Section ===== */
 .section-card {
   background: var(--card-bg);
   border-radius: 12px;
@@ -93,8 +81,6 @@ body {
   margin-bottom: 14px;
   letter-spacing: 1px;
 }
-
-/* ===== Form ===== */
 .form-group { margin-bottom: 14px; }
 .form-group label {
   display: block;
@@ -124,8 +110,8 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px rgba(31,56,100,0.1);
 }
 textarea { min-height: 80px; resize: vertical; }
-
-/* ===== Buttons ===== */
+select optgroup { font-weight: 700; color: var(--deep-blue); font-size: 13px; }
+select optgroup option { font-weight: 400; color: #333; padding-left: 12px; }
 .btn-primary {
   display: block;
   width: 100%;
@@ -142,12 +128,7 @@ textarea { min-height: 80px; resize: vertical; }
 }
 .btn-primary:hover { background: #152a4d; }
 .btn-primary:active { transform: scale(0.98); }
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-}
-
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn-secondary {
   display: inline-block;
   padding: 8px 18px;
@@ -174,14 +155,8 @@ textarea { min-height: 80px; resize: vertical; }
   transition: all 0.2s;
 }
 .btn-outline:hover { background: #ECF0F7; }
-
-/* ===== Action Card Output ===== */
-.card-output {
-  display: none;
-  margin-top: 20px;
-}
+.card-output { display: none; margin-top: 20px; }
 .card-output.show { display: block; }
-
 .action-card {
   background: #fff;
   border-radius: 12px;
@@ -293,7 +268,6 @@ textarea { min-height: 80px; resize: vertical; }
   display: block;
   margin-bottom: 4px;
 }
-
 .card-objection {
   background: var(--light-gray);
   border-radius: 8px;
@@ -306,7 +280,6 @@ textarea { min-height: 80px; resize: vertical; }
   margin-bottom: 2px;
 }
 .card-objection .a { color: #555; font-size: 13px; }
-
 .card-footer {
   background: var(--light-gray);
   padding: 14px 20px;
@@ -316,8 +289,6 @@ textarea { min-height: 80px; resize: vertical; }
   justify-content: center;
   border-top: 1px solid var(--border);
 }
-
-/* ===== KYC JSON mode ===== */
 .kyc-hint {
   background: #E8F4FD;
   border-radius: 8px;
@@ -338,13 +309,7 @@ textarea { min-height: 80px; resize: vertical; }
   margin-bottom: 14px;
 }
 .kyc-result.show { display: block; }
-
-/* ===== Extra ===== */
-.loading-spinner {
-  display: none;
-  text-align: center;
-  padding: 20px;
-}
+.loading-spinner { display: none; text-align: center; padding: 20px; }
 .loading-spinner.show { display: block; }
 .loading-spinner .spinner {
   width: 32px;
@@ -356,18 +321,29 @@ textarea { min-height: 80px; resize: vertical; }
   margin: 0 auto 8px;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+.tier-labels { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.tier-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.tier-tag.l1 { background: #7CB342; }
+.tier-tag.l2 { background: #43A047; }
+.tier-tag.l3 { background: #E67E22; }
+.tier-tag.l4 { background: #E53935; }
+.tier-tag.l5 { background: #8E24AA; }
 
-/* ===== Print ===== */
 @media print {
   body { background: #fff; }
-  .header, .tabs, .tab-content:not(.active), .card-footer, .btn-primary { display: none !important; }
+  .header, .tabs, .tab-content:not(.active), .card-footer, .btn-primary, #quickTierGuide { display: none !important; }
   .tab-content.active { display: block !important; }
   .card-output { display: block !important; }
   .action-card { box-shadow: none; border: 1px solid #ddd; }
   .container { max-width: 100%; padding: 0; }
 }
-
-/* ===== Responsive ===== */
 @media (max-width: 600px) {
   .header h1 { font-size: 18px; }
   .tab-btn { font-size: 12px; padding: 10px 4px; }
@@ -381,7 +357,7 @@ textarea { min-height: 80px; resize: vertical; }
 
 <div class="header">
   <h1>📋 访前行动卡</h1>
-  <p>见客户前，花30秒看一眼——本次拜访的核心都在这里</p>
+  <p>选客户类型 → 点生成 → 一张卡告诉你今天见客户该准备什么</p>
 </div>
 
 <div class="container">
@@ -395,25 +371,48 @@ textarea { min-height: 80px; resize: vertical; }
   <!-- ===== TAB 1: 快速生成 ===== -->
   <div id="tab-quick" class="tab-content active">
     <div class="section-card">
-      <div class="section-title">客户信息</div>
-      <div class="form-group">
-        <label>客户姓名</label>
-        <input type="text" id="customerName" placeholder="例：张总、王姐" value="">
+      <div class="section-title">选客户类型</div>
+      <div id="quickTierGuide" class="tier-labels">
+        <span class="tier-tag l1">L1 储蓄入门</span>
+        <span class="tier-tag l2">L2 成长客群</span>
+        <span class="tier-tag l3">L3 中产客群</span>
+        <span class="tier-tag l4">L4 高净值</span>
+        <span class="tier-tag l5">L5 超高净值</span>
       </div>
       <div class="form-group">
-        <label>客户画像 <span class="hint">（选一个最接近的类型）</span></label>
+        <label>客户姓名</label>
+        <input type="text" id="customerName" placeholder="例：小刘、王姐、张总" value="">
+      </div>
+      <div class="form-group">
+        <label>选择画像 <span class="hint">（选一个最接近的）</span></label>
         <select id="customerProfile">
           <option value="">— 请选择 —</option>
-          <option value="entrepreneur">🏭 企业主 — 家企隔离 · 资产保全</option>
-          <option value="retirement">🧓 养老康养 — 品质养老 · 医疗保障</option>
-          <option value="inheritance">👨‍👩‍👧‍👦 传承需求 — 财富传承 · 身故规划</option>
-          <option value="crossBorder">🌏 跨境需求 — 跨境资产 · 税务合规</option>
-          <option value="trustInterest">🏦 信托兴趣 — 家族信托 · 资产隔离</option>
+          <optgroup label="━━━ L1 基础入门 · 储蓄刚需 ━━━">
+            <option value="newWorker">💼 职场新人 — 强制储蓄 · 存钱入门</option>
+            <option value="fulltimeMom">👩 全职宝妈 — 家庭储蓄 · 私房钱计划</option>
+          </optgroup>
+          <optgroup label="━━━ L2 成长客群 · 攒钱计划 ━━━">
+            <option value="whiteCollar">👔 职场白领 — 攒钱计划 · 长期增值</option>
+            <option value="youngFamily">👨‍👩‍👧 育儿家庭 — 子女规划 · 家庭储蓄</option>
+          </optgroup>
+          <optgroup label="━━━ L3 中产客群 · 刚需清晰 ━━━">
+            <option value="smallBiz">🏪 个体工商户 — 生意储蓄 · 资金周转</option>
+            <option value="midCareer">🧑‍💼 中年工薪 — 养老补充 · 安稳退休</option>
+          </optgroup>
+          <optgroup label="━━━ L4 高净值 · 品质需求 ━━━">
+            <option value="retirement">🧓 养老康养 — 品质养老 · 医疗保障</option>
+            <option value="entrepreneur">🏭 企业主 — 家企隔离 · 资产保全</option>
+          </optgroup>
+          <optgroup label="━━━ L5 超高净值 · 复杂架构 ━━━">
+            <option value="inheritance">👨‍👩‍👧‍👦 传承需求 — 财富传承 · 身故规划</option>
+            <option value="trustInterest">🏦 信托兴趣 — 家族信托 · 资产隔离</option>
+            <option value="crossBorder">🌏 跨境需求 — 跨境资产 · 税务合规</option>
+          </optgroup>
         </select>
       </div>
       <div class="form-group">
-        <label>补充信息 <span class="hint">（可选：客户关注点、之前聊过什么等）</span></label>
-        <textarea id="extraInfo" placeholder="例：客户50岁，做制造业，有两个孩子，上次聊到企业债务风险……"></textarea>
+        <label>补充信息 <span class="hint">（可选：月收入、家庭情况、之前聊过什么）</span></label>
+        <textarea id="extraInfo" placeholder="例：月薪6000，刚工作2年，存不住钱 / 老公做小生意，自己在家里带孩子……"></textarea>
       </div>
       <button class="btn-primary" onclick="generateQuick()">🚀 生成行动卡</button>
     </div>
@@ -425,55 +424,71 @@ textarea { min-height: 80px; resize: vertical; }
       <div class="section-title">KYC问卷数据</div>
       <div class="kyc-hint">
         <strong>📖 怎么用？</strong>
-        方法一：把KYC问卷的结果（JSON格式）粘贴到下面，系统自动解析客户画像并生成行动卡。<br>
-        方法二：如果你还没有完整的KYC数据，可以手工填写下方关键字段，也能生成有深度的行动卡。
+        方法一：粘贴KYC问卷JSON结果，系统自动解析画像。<br>
+        方法二：手工填写下方关键字段，也能生成行动卡。
       </div>
       <div class="form-group">
         <label>粘贴KYC结果（JSON） <span class="hint">可选</span></label>
-        <textarea id="kycJson" placeholder='{"basicInfo":{"name":"张总","age":52},"family":{"hasChildren":true,"childrenCount":2},"assets":{"enterprise":true},"riskPerception":{"enterpriseRisk":true},"coreConcern":"家企隔离","purchaseIntention":"high"}'></textarea>
+        <textarea id="kycJson" placeholder='{"basicInfo":{"name":"小刘","age":24},"incomeLevel":"low","coreConcern":"saving","purchaseIntention":"medium"}'></textarea>
       </div>
       <div id="kycResult" class="kyc-result"></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
         <div class="form-group">
           <label>客户姓名</label>
-          <input type="text" id="kycName" placeholder="张总">
+          <input type="text" id="kycName" placeholder="小刘 / 王姐 / 张总">
         </div>
         <div class="form-group">
           <label>年龄</label>
-          <input type="number" id="kycAge" placeholder="45-65">
+          <input type="number" id="kycAge" placeholder="20-70">
         </div>
+      </div>
+      <div class="form-group">
+        <label>收入/职业层级 <span class="hint">最接近的</span></label>
+        <select id="kycIncome">
+          <option value="">— 请选择 —</option>
+          <option value="entry">L1 职场新人/刚工作 — 月薪3K-8K</option>
+          <option value="working">L2 白领/工薪 — 月薪8K-20K</option>
+          <option value="middle">L3 中产/个体户 — 月入2万-5万</option>
+          <option value="affluent">L4 高净值 — 月入5万+ / 有企业</option>
+          <option value="ultra">L5 超高净值 — 家族企业 / 资产千万+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>核心需求</label>
+        <select id="kycNeed">
+          <option value="">— 请选择 —</option>
+          <option value="saving">强制储蓄 — 存不住钱，想存但没方法</option>
+          <option value="familySaving">家庭储蓄 — 想给孩子/家庭攒一笔钱</option>
+          <option value="retirement">养老补充 — 担心退休后钱不够花</option>
+          <option value="business">生意储蓄 — 有钱时存下来，淡季用</option>
+          <option value="isolation">家企隔离 — 企业债务不牵连家庭</option>
+          <option value="inheritance">财富传承 — 给孩子的钱怎么安排</option>
+          <option value="trust">信托架构 — 资产保护+定向传承</option>
+        </select>
       </div>
       <div class="form-group">
         <label>家庭情况</label>
         <select id="kycFamily">
           <option value="">— 请选择 —</option>
-          <option value="children">有子女</option>
-          <option value="multiple">多个子女</option>
-          <option value="abroad">子女在国外</option>
-          <option value="single">无子女</option>
+          <option value="single">单身</option>
+          <option value="married">已婚无孩</option>
+          <option value="children">已婚有孩（1个）</option>
+          <option value="multiple">已婚有孩（2个以上）</option>
+          <option value="emptyNest">空巢/子女已成年</option>
         </select>
       </div>
       <div class="form-group">
         <label>资产特征 <span class="hint">可多选</span></label>
         <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="noSavings"> 存不住钱</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="hasSavings"> 有少量存款</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="ownsHome"> 有房</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="ownsCar"> 有车</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="business"> 做生意</label>
           <label class="chip-label"><input type="checkbox" class="kyc-chips" value="enterprise"> 有企业</label>
           <label class="chip-label"><input type="checkbox" class="kyc-chips" value="realEstate"> 多套房产</label>
-          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="crossBorder"> 跨境资产</label>
-          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="financial"> 金融资产多</label>
           <label class="chip-label"><input type="checkbox" class="kyc-chips" value="highNet"> 高净值</label>
         </div>
-      </div>
-      <div class="form-group">
-        <label>核心关切</label>
-        <select id="kycConcern">
-          <option value="">— 请选择 —</option>
-          <option value="isolation">家企隔离 / 企业债务风险</option>
-          <option value="retirement">养老储备 / 退休生活品质</option>
-          <option value="inheritance">财富传承 / 子女继承</option>
-          <option value="tax">税务合规 / 跨境资产</option>
-          <option value="trust">信托架构 / 资产保护</option>
-          <option value="medical">医疗健康 / 养老资源</option>
-        </select>
       </div>
       <div class="form-group">
         <label>购买意愿</label>
@@ -482,7 +497,6 @@ textarea { min-height: 80px; resize: vertical; }
           <option value="high">强意愿 — 客户主动问过产品</option>
           <option value="medium">中等 — 有需求但没主动提</option>
           <option value="low">低意愿 — 只是了解看看</option>
-          <option value="unknown">不确定</option>
         </select>
       </div>
       <button class="btn-primary" onclick="generateFromKYC()">🚀 从KYC生成行动卡</button>
@@ -500,7 +514,7 @@ textarea { min-height: 80px; resize: vertical; }
     <div class="action-card" id="actionCard">
       <div class="card-header">
         <h2>📋 访前行动卡</h2>
-        <span class="card-badge" id="cardBadge">企业主 · 家企隔离</span>
+        <span class="card-badge" id="cardBadge">画像类型</span>
       </div>
       <div class="card-body" id="cardBody">
         <!-- Dynamically generated -->
@@ -536,190 +550,413 @@ textarea { min-height: 80px; resize: vertical; }
 
 <script>
 // =================================================================
-// 5大客户画像 × 产品映射 × 异议处理 × 全深度数据
+// 11种客户画像 × 全覆盖 × 五层级
 // =================================================================
+// L1 = 储蓄入门（强制储蓄/存钱为主）
+// L2 = 成长客群（攒钱计划/长期增值）
+// L3 = 中产客群（需求明确/刚需）
+// L4 = 高净值（品质需求/复杂产品）
+// L5 = 超高净值（传承架构/信托/跨境）
+
 const PROFILES = {
-  entrepreneur: {
-    label: '企业主',
-    subtitle: '家企隔离 · 资产保全',
-    color: '#1F3864',
-    traits: ['有自己的企业/公司', '担心企业债务影响家庭', '资产混同风险高', '关注税务合规'],
-    corePain: '企业一旦出问题，家里会被掏空',
-    painDepth: '他们见过同行出事——企业欠债、法人被追、老婆孩子跟着遭殃。怕的不是赚钱难，是一夜回到解放前。',
-    depthNote: '「我那个做建材的朋友，去年疫情资金链断了，银行追债追到家里，房子都被查封了。他老婆跟我哭了一下午……您说这事谁能想到？」',
+
+  // ======================== L1 基础入门 ========================
+  newWorker: {
+    tier: 'L1',
+    label: '职场新人',
+    subtitle: '强制储蓄 · 存钱入门',
+    color: '#7CB342',
+    traits: ['刚工作1-3年', '月薪3K-8K', '存不住钱', '想存但没方法'],
+    corePain: '月底工资就花光了，想存但存不住',
+    painDepth: '工资到手就交房租、还花呗、吃吃喝喝，月底看余额：0。不是不想存，是"先花后存"永远存不下。他们需要的是"先存后花"的机制——钱到手第一件事不是花，是存。哪怕一个月只存500，一年也有6000。',
+    depthNote: '「有个客户小姑娘，月薪6000，每个月还了花呗、付了房租就剩2000。她说'我也想存钱，但每次到月底就没了'。我说你发工资第一件事先转1000到年金账户，剩下的再花。半年后她跟我说，不知不觉存了6000了——自己都不敢信。」',
     productMatch: [
-      { product: '颐享天年快趸年金', reason: '趸交完成资产隔离，企业资金一次性转入，合法架构下保单不受债务追偿', scene: '传承+资产隔离' },
-      { product: '终身寿险', reason: '身故金定向传承，不经遗产程序，受益人直接拿钱', scene: '家企隔离+身故保障' }
+      { product: '颐享天年快趸年金（小额版）', reason: '门槛低，趸交几万起，强制存钱，'先存后花'的机制', scene: '强制储蓄' }
     ],
     openingAngles: [
-      { trigger: '聊企业经营', text: '「张总，您做企业这么多年，最担心的是什么？是赚不够，还是守不住？」' },
-      { trigger: '聊行业形势', text: '「这两年行业洗牌快，身边有没有同行出过事？他们家里人后来怎么样了？」' },
-      { trigger: '聊资产配置', text: '「企业资金和家庭资金，您是放在一起的，还是分开的？」' }
+      { trigger: '聊花钱习惯', text: '「你每个月工资到账，是先花还是先存？」' },
+      { trigger: '聊存钱', text: '「有没有想过，如果工资一到账就自动扣一笔，你根本不会觉得少了？」' },
+      { trigger: '聊未来', text: '「三年后的你，希望有一笔钱可以随时用吗？」' }
     ],
     objections: [
-      { q: '「收益太低了，不如做生意」', a: '不要比收益——比安全性。您做生意的钱承担风险，这笔钱是"不管发生什么都拿回来的钱"。做生意的钱和躺平的钱，不能放一个篮子里。' },
-      { q: '「钱要周转用，不能锁死」', a: '趸交年金有现金价值，需要用钱可以保单贷款，不影响保障。比卖房子周转快多了，比借高利贷便宜多了。' },
-      { q: '「企业目前没问题，不急」', a: '风平浪静的时候才建诺亚方舟。等暴风雨来了再建，来不及了——到时候银行抽贷、资产冻结，想买都买不了。' }
+      { q: '「我没钱存」', a: '不是没钱，是顺序错了。先存再花，和先花再存，差的就是强制。一个月500行不行？就当少喝几杯奶茶、少点几顿外卖。' },
+      { q: '「收益太低」', a: '你现在存钱的目的不是收益，是"存得住"。股票收益高，但你存住了吗？年金是让你被动存钱——存了就是存了，想取也麻烦。' },
+      { q: '「不如放余额宝」', a: '余额宝太灵活了，刚放进去看到想买的东西就转出来了。年金是你想取都取不出来——这样才存得住。' }
     ],
-    materials: ['颐享天年计划书（1000万/108万/40万三档）', '家企隔离法商案例（保险法第×条）', '保单贷款操作指南', '高家帮企业风控介绍'],
-    successCriteria: '客户说出一个真实的企业财务顾虑，或同意让高家帮律师团做一次家企隔离免费诊断',
-    forbidden: ['不要说"你这企业风险很大"——企业在老板心里是孩子', '不要贬低企业经营能力', '不要用"破产"这种词'],
-    followUp: '「上次聊到企业资金怎么安排的问题，您后来想了没有？」',
+    materials: ['最低投保金额测算', '每天一杯奶茶钱=一年X万计算表', '年金现金价值演示表（小额版）'],
+    successCriteria: '客户认同"先存后花"的理念，愿意开一个年金账户，哪怕只存最低档',
+    forbidden: ['不要说"你这么穷还不存钱"', '不要用"月光族"这种贬义词', '不要拿他和高净值客户比'],
+    followUp: '「上次说每个月存点钱的事，你考虑了吗？要不我们先试试存500？」',
     kycMatch: function(data) {
-      if (!data) return 0;
-      let score = 0;
-      if (data.enterprise) score += 40;
-      if (data.coreConcern === 'isolation') score += 30;
-      if (data.assets && data.assets.enterprise) score += 40;
-      if (data.riskPerception && data.riskPerception.enterpriseRisk) score += 20;
-      return score;
+      let s = 0;
+      if (data.incomeLevel === 'entry') s += 30;
+      if (data.noSavings) s += 30;
+      if (data.age && data.age < 28) s += 15;
+      if (data.coreConcern === 'saving') s += 25;
+      return s;
     }
   },
 
+  fulltimeMom: {
+    tier: 'L1',
+    label: '全职宝妈',
+    subtitle: '家庭储蓄 · 私房钱计划',
+    color: '#7CB342',
+    traits: ['在家带孩子', '没有稳定收入', '管着家庭开支', '想有自己的"底气钱"'],
+    corePain: '自己没有收入，用每一分钱都要开口，没有安全感',
+    painDepth: '在家带孩子，老公赚钱。买个包、报个课、回趟娘家——都得跟老公说。老公说"行"就有，说"不行"就得忍着。不是老公不好，是女人需要一笔"自己兜里有的钱"，不求多，但求心安。',
+    depthNote: '「我一个朋友做全职妈妈5年，有一次跟我说：'我老公很好，钱都给我管。但你知道吗，我想给我妈转5000块，心里都要想半天。'后来她用自己的名字买了一份年金——她说'这笔钱虽然不多，但写着我自己的名，心里踏实。'」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '趸交一笔在自己名下，每年返钱，谁也拿不走——属于你自己的钱', scene: '家庭储蓄/私房钱' }
+    ],
+    openingAngles: [
+      { trigger: '聊日常开销', text: '「每个月家庭开销谁在管？有自己的零花钱吗？」' },
+      { trigger: '聊安全感', text: '「有没有想过，如果自己想用一笔钱不用跟任何人说，是什么感觉？」' },
+      { trigger: '聊孩子', text: '「孩子慢慢大了，有没有想过给自己存点啥？」' }
+    ],
+    objections: [
+      { q: '「我没收入，买不了」', a: '年金可以用家庭储蓄交，但保单写你的名字。这叫"家庭资产配置"，不是"个人消费"。而且你是家庭CFO——钱从你手里过的。' },
+      { q: '「老公不同意」', a: '那更说明你需要一份自己的安排了。年金不是跟老公对着干，是"这个家的钱有一部分锁定在你名下"，对家庭也是一种保护。' },
+      { q: '「收益太低不划算」', a: '这笔钱的主要目的不是收益，是"写你名字的钱"。安全感能用收益算吗？再说年金复利滚存也不低。' }
+    ],
+    materials: ['年金现金价值演示表', '夫妻共同财产 vs 个人财产对比说明', '最低保费测算'],
+    successCriteria: '客户愿意用自己的名义买一份年金，哪怕只存最低档',
+    forbidden: ['不要挑拨家庭关系', '不要说"你老公不给钱"', '不要说"你没有收入"——伤自尊', '基调是"为你自己做个安排"'],
+    followUp: '「上次说的事你跟你老公聊了吗？要不我们先拿一笔小钱试试？」',
+    kycMatch: function(data) {
+      let s = 0;
+      if (data.family === 'married' || data.family === 'children') s += 10;
+      if (data.incomeLevel === 'entry' || !data.incomeLevel) s += 15;
+      if (data.coreConcern === 'familySaving' || data.coreConcern === 'saving') s += 25;
+      if (data.noSavings) s += 15;
+      if (data.age && data.age >= 25 && data.age <= 45) s += 10;
+      return s;
+    }
+  },
+
+  // ======================== L2 成长客群 ========================
+  whiteCollar: {
+    tier: 'L2',
+    label: '职场白领',
+    subtitle: '攒钱计划 · 长期增值',
+    color: '#43A047',
+    traits: ['工作3-10年', '月薪8K-20K', '有稳定收入', '想为未来做准备'],
+    corePain: '赚钱不少但存不下钱，未来用钱的时候怕不够',
+    painDepth: '月入过万，但房租/车贷/社交/旅行，一年到头算下来没存下多少。想买房首付不够，想结婚彩礼不够，想跳槽没底气。他们不是不会赚钱，是"赚的钱从指缝里漏了"。需要的是一个"自动扣款"的储蓄计划。',
+    depthNote: '「有个客户工作5年月入1.5万，每年算账时发现只存了3万。我说你每月到手先转5000到年金，剩下的才是生活费。两年后他跟我说账户里有12万了——他自己都不敢信。钱就是这么攒出来的。」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '趸交或分期，强制储蓄+长期增值，可做5-10年攒钱计划', scene: '长期储蓄/攒首付' }
+    ],
+    openingAngles: [
+      { trigger: '聊存钱', text: '「工作这些年，大概存了多少了？」' },
+      { trigger: '聊目标', text: '「最近有想实现的"大目标"吗？买房、换车、还是想存一笔备着？」' },
+      { trigger: '聊花钱', text: '「每月算下来，有没有觉得"钱不知道花哪了"？」' }
+    ],
+    objections: [
+      { q: '「我在定投基金了」', a: '定投和年金不冲突。定投是进攻型，年金是防守型。定投的钱市场不好会缩水，年金的钱确定增值。最科学的配置是"7成定投+3成年金"。' },
+      { q: '「还早，不着急」', a: '现在存的优势是"时间"——同样的钱，25岁开始存和35岁开始存，差将近10年复利。这笔账你算过吗？' },
+      { q: '「收益太低」', a: '强制储蓄的核心不是收益，是"存住"。你定投1年亏了20%，可能就割肉了。年金"取不出来"反而是最大的优势——你被迫把它存住了。' }
+    ],
+    materials: ['年金增值演示表（5年/10年维度）', '强制储蓄计算器', '定投+年金组合方案'],
+    successCriteria: '客户愿意每月固定存一笔钱到年金账户（3000-10000）',
+    forbidden: ['不要说他"乱花钱"——他听了难受', '不要说"你同龄人都存了多少"——制造焦虑没用'],
+    followUp: '「上次聊的存钱计划，你开始了没？要不要我帮你算算每个月存多少合适？」',
+    kycMatch: function(data) {
+      let s = 0;
+      if (data.incomeLevel === 'working') s += 25;
+      if (data.hasSavings) s += 10;
+      if (data.coreConcern === 'saving' || data.coreConcern === 'familySaving') s += 25;
+      if (data.age && data.age >= 25 && data.age <= 40) s += 15;
+      if (data.ownsHome || data.ownsCar) s += 10;
+      return s;
+    }
+  },
+
+  youngFamily: {
+    tier: 'L2',
+    label: '育儿家庭',
+    subtitle: '子女规划 · 家庭储蓄',
+    color: '#43A047',
+    traits: ['有孩子', '家庭月收入1-3万', '关注孩子教育', '经济压力不小'],
+    corePain: '孩子花钱越来越多，怕以后不够用',
+    painDepth: '奶粉、早教、幼儿园、兴趣班——每一项都是刚需。算一算：小学要花多少？中学？大学？越想越焦虑。不是不想准备，是不知道怎么准备、准备多少，怕自己"到时候拿不出来"。',
+    depthNote: '「我朋友家孩子今年上小学，她说开学一个月花了2万——校服、书本、托管、英语课。她说'这才一年级，以后怎么办？'我说从今年开始每年存5万到年金，孩子18岁差不多有100万——大学费用、出国、创业启动金，都有了。她说'这么简单？我还以为要搞多复杂。'」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '趸交或分期，到孩子18-22岁时正好用', scene: '子女教育/成家' }
+    ],
+    openingAngles: [
+      { trigger: '聊孩子开销', text: '「孩子现在每个月花多少？算过到上大学一共要准备多少吗？」' },
+      { trigger: '聊教育规划', text: '「打算让孩子在国内读还是出去？想过这笔钱怎么准备吗？」' },
+      { trigger: '聊家庭财务', text: '「家庭收入和支出，一年下来能存多少？」' }
+    ],
+    objections: [
+      { q: '「还早，等孩子大了再存」', a: '越早存越轻松。孩子1岁存10万，到18岁复利滚了17年。孩子10岁再存10万，只滚了8年。同样的钱，早存几乎多一倍的效果。' },
+      { q: '「钱不够用」', a: '不一定要一次存很多。每年存2万，一个月不到2000块。少出去吃几顿饭，少买件衣服，孩子上大学就有一笔确定的钱了。' },
+      { q: '「不如买房保值」', a: '房子现在流动性差，急用钱的时候卖不掉。年金的钱是确定的——到那个时间点，一定在、一定增值了。两个不冲突，各有各的用途。' }
+    ],
+    materials: ['子女教育金测算表', '年金增值演示表（18年维度）', '家庭支出优化建议表'],
+    successCriteria: '客户愿意为孩子建立专项储蓄计划（每年2万起）',
+    forbidden: ['不要用"养孩子太贵了"这种抱怨式开场', '不要说"你现在不存不行"——太咄咄逼人'],
+    followUp: '「上次说了给孩子存钱的事，你算了一下到大学还要准备多少吗？」',
+    kycMatch: function(data) {
+      let s = 0;
+      if (data.family === 'children' || data.family === 'multiple') s += 30;
+      if (data.coreConcern === 'familySaving' || data.coreConcern === 'saving') s += 20;
+      if (data.incomeLevel === 'working' || data.incomeLevel === 'middle') s += 15;
+      if (data.ownsHome) s += 10;
+      return s;
+    }
+  },
+
+  // ======================== L3 中产客群 ========================
+  smallBiz: {
+    tier: 'L3',
+    label: '个体工商户',
+    subtitle: '生意储蓄 · 资金周转',
+    color: '#E67E22',
+    traits: ['做小生意', '收入不稳定', '旺季赚得多', '淡季到处借'],
+    corePain: '赚的钱没留住，淡季要到处拆借',
+    painDepth: '旺季一个月赚5万，淡季一个月赚5000。赚到钱的时候请客吃饭、进货扩张，花完了。淡季来了——房租、工资、生活费，四处借钱。不是没赚到钱，是没留住钱。他需要"旺季存钱、淡季用"的机制。',
+    depthNote: '「一个开餐馆的老板，旺季一月流水30万，觉得'有的是钱'。疫情一来关门三个月，房租都付不起，借钱借到兄弟反目。现在他每年旺季赚到钱先存50%到年金——他说'这就是我的过冬粮'。去年淡季，他靠保单贷款撑过去了。」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '趸交锁定，旺季存淡季用，保单贷款可临时周转', scene: '生意储蓄+备用金' }
+    ],
+    openingAngles: [
+      { trigger: '聊生意', text: '「今年生意怎么样？旺季能赚多少，淡季能撑多久？」' },
+      { trigger: '聊周转', text: '「遇到淡季或者急用钱的时候，一般怎么解决？」' },
+      { trigger: '聊存钱', text: '「赚到钱的时候，有没有想过'万一淡季来了怎么办'？」' }
+    ],
+    objections: [
+      { q: '「钱要周转用」', a: '年金可以保单贷款，周转比跟亲戚朋友借方便。而且赚钱的时候强制存一笔，以后不管淡季还是急用，你都有一个"备胎"。' },
+      { q: '「收益不如做生意」', a: '做生意的钱和"底钱"不是一个东西。生意的钱承担风险，底钱是"不管发生什么都在那"。鸡蛋不放一个篮子。' },
+      { q: '「先看看吧」', a: '可以。但赚钱的时候存钱最轻松，亏钱的时候想存也存不了。趁旺季先存一笔，又不影响周转。' }
+    ],
+    materials: ['保单贷款操作指南', '年金现金价值表', '生意人"过冬粮"方案对比'],
+    successCriteria: '客户认同"旺季存钱淡季用"的理念，愿意先存一笔做备用金',
+    forbidden: ['不要说"你生意做不大"', '不要拿他和大企业主比', '不要说"你这个体户抗风险能力太差"'],
+    followUp: '「上次说的存点过冬粮的事，旺季快到了吧？要不要先存一笔？」',
+    kycMatch: function(data) {
+      let s = 0;
+      if (data.business) s += 30;
+      if (data.incomeLevel === 'middle') s += 20;
+      if (data.coreConcern === 'business' || data.coreConcern === 'isolation') s += 20;
+      if (data.ownsHome || data.ownsCar) s += 10;
+      return s;
+    }
+  },
+
+  midCareer: {
+    tier: 'L3',
+    label: '中年工薪',
+    subtitle: '养老补充 · 安稳退休',
+    color: '#E67E22',
+    traits: ['45-60岁', '工薪族', '有少量积蓄', '养老金不够用'],
+    corePain: '退休后钱不够花，不想给儿女添麻烦',
+    painDepth: '社保退休金2000-4000，吃饭够了。但万一住院、请护工、想旅个游——钱就不够了。不想跟儿女开口要，又不想降低生活品质。他们需要的不是暴富，是每个月多一笔"确定"的收入，到点就打进卡里。',
+    depthNote: '「邻居阿姨退休金3000。去年膝盖做手术自费8万——全是儿女凑的。她跟我说'我养了三个孩子，到头来还得靠他们给我出医药费。早知道年轻时候买份年金，每个月多领2000，我不用看孩子脸色了。'说实话，挺心酸的。」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '趸交一笔，55/60岁起按月领钱，活多久领多久，月月到账', scene: '养老补充' }
+    ],
+    openingAngles: [
+      { trigger: '聊退休', text: '「打算什么时候退休？退休后想过什么样的日子？」' },
+      { trigger: '聊社保', text: '「算过社保退休能领多少吗？够不够现在每个月开销？」' },
+      { trigger: '聊儿女', text: '「最怕老了给儿女添什么麻烦？是看病花钱，还是日常照顾？」' }
+    ],
+    objections: [
+      { q: '「社保够了」', a: '社保是保基本的。你现在每月开销5000，社保领2500——50%的缺口谁补？退休后想打几折生活？' },
+      { q: '「年龄大了不划算」', a: '正是因为年龄大了才要年金——确定的月月收入。股票你敢投吗？理财暴雷了怎么办？年金是唯一"到时间就发钱、发到走"的产品。' },
+      { q: '「钱要留给孩子」', a: '给孩子最好的礼物是"不给他们添负担"。您有自己的养老金，他们压力也小。而且年金里面的钱最后还能留给孩子。' }
+    ],
+    materials: ['养老收入缺口测算表', '年金领取演示表', '社保+年金替代率对比'],
+    successCriteria: '客户愿意算一下退休后每个月还差多少钱，认同年金可以补充缺口',
+    forbidden: ['不要吓唬说"社保要崩了"', '不要说"您的钱不够用"——用"差值"代替'],
+    followUp: '「上次帮您算的退休缺口，您考虑了吗？要不要先存一笔试试？」',
+    kycMatch: function(data) {
+      let s = 0;
+      if (data.age && data.age >= 45) s += 25;
+      if (data.coreConcern === 'retirement') s += 30;
+      if (data.incomeLevel === 'working' || data.incomeLevel === 'middle') s += 15;
+      if (data.hasSavings) s += 10;
+      return s;
+    }
+  },
+
+  // ======================== L4 高净值 ========================
   retirement: {
+    tier: 'L4',
     label: '养老康养',
     subtitle: '品质养老 · 医疗保障',
-    color: '#2D7D46',
-    traits: ['45岁以上', '关注退休生活质量', '对社保养老金不放心', '可能有慢性病'],
+    color: '#E53935',
+    traits: ['45岁以上', '有一定积蓄', '关注退休生活质量', '对社保养老金不放心'],
     corePain: '老了以后钱不够花，还要给儿女添负担',
-    painDepth: '他们算过社保能领多少——那点钱够吃饭，但不够看病、不够请护工、更不够到处旅游。最怕的是老了成为孩子的包袱。',
-    depthNote: '「我认识一个阿姨，退休金3500，去年摔了一跤，请护工一个月6000，儿女两个人凑钱给她请。她跟我说：'我这辈子最对不起的就是孩子'——您说这话听着扎不扎心？」',
+    painDepth: '他们算过社保能领多少——那点钱够吃饭，但不够看病、不够请护工、更不够到处旅游。最怕的是老了成为孩子的包袱。想要的是"不用看孩子脸色的退休生活"。',
+    depthNote: '「我认识一个阿姨，退休金3500。去年摔了一跤，请护工一个月6000，儿女两个人凑钱给她请。她说'我这辈子最对不起的就是孩子'——您说这话听着扎不扎心？」',
     productMatch: [
-      { product: '颐享天年快趸年金', reason: '一次性投入，55岁起按月领钱，活多久领多久，和生命等长', scene: '品质养老' },
-      { product: '平安家医居家焕新', reason: '居家养老+医疗绿通，看病不排队，在家就能看医生', scene: '医疗+养老' }
+      { product: '颐享天年快趸年金', reason: '一次性投入，55岁起按月领钱，活多久领多久', scene: '品质养老' },
+      { product: '平安家医居家焕新', reason: '居家养老+医疗绿通，看病不排队', scene: '医疗+养老' }
     ],
     openingAngles: [
-      { trigger: '聊退休计划', text: '「您打算什么时候退休？退休以后想过什么样的日子？」' },
-      { trigger: '聊社保', text: '「您算过社保退休能领多少吗？够不够您现在每个月开销？」' },
-      { trigger: '聊儿女', text: '「您最不想给儿女添什么麻烦？是看病花钱，还是日常生活需要人照顾？」' }
+      { trigger: '聊退休', text: '「您打算什么时候退休？退休以后想过什么样的日子？」' },
+      { trigger: '聊社保', text: '「您算过社保退休能领多少吗？够不够现在开销？」' },
+      { trigger: '聊儿女', text: '「您最不想给儿女添什么麻烦？」' }
     ],
     objections: [
-      { q: '「社保够了，用不着」', a: '社保是保基本生活的。您每月开销5000，社保能领2500——这50%的缺口谁补？您想要退休后的生活打几折？' },
-      { q: '「还早，不着急」', a: '现在存钱是"时间换空间"——45岁存100万到65岁，比55岁存100万到65岁，多了10年复利滚存。同样的钱，早存比晚存多拿20%以上。' },
-      { q: '「收益太低」', a: '养老钱要的不是收益，是确定性。这笔钱到您65岁的时候一定在、不能亏损、不能挪用。股票涨了你能花吗？跌了你敢花吗？' }
+      { q: '「社保够了」', a: '社保保基本。您月开销5000，社保2500——缺口50%。退休后想打几折生活？' },
+      { q: '「还早，不急」', a: '现在存是"时间换空间"——45岁存100万到65岁，比55岁存多10年复利。同样的钱，多领20%以上。' },
+      { q: '「收益太低」', a: '养老钱要确定性，不是收益。到65岁一定在、不亏损、不能挪用。股票涨了能花吗？跌了你敢花吗？' }
     ],
     materials: ['颐享天年计划书（108万/40万版）', '养老需求测算表', '平安家医服务介绍', '居家焕新权益清单'],
-    successCriteria: '让客户算出"退休后每个月还差多少钱"，并认可年金是对冲缺口的方法',
-    forbidden: ['不要吓唬说"社保要崩了"', '不要用"老了没人管"制造焦虑', '不要攻击社保制度'],
-    followUp: '「上次我们聊到退休生活，您有没有算一下，每个月除了社保还想要多少补充？」',
+    successCriteria: '客户算出"退休后每月还差多少钱"，认可年金对冲缺口',
+    forbidden: ['不要吓唬"社保要崩了"', '不要用"老了没人管"', '不要攻击社保'],
+    followUp: '「上次聊到退休生活，有没有算一下每月除了社保还想要多少补充？」',
     kycMatch: function(data) {
-      if (!data) return 0;
-      let score = 0;
-      if (data.age && data.age >= 45) score += 20;
-      if (data.coreConcern === 'retirement') score += 35;
-      if (data.coreConcern === 'medical') score += 15;
-      if (data.family && data.family.children && data.assets && !data.assets.enterprise) score += 15;
-      return score;
+      let s = 0;
+      if (data.age && data.age >= 45) s += 20;
+      if (data.coreConcern === 'retirement') s += 35;
+      if (data.coreConcern === 'saving' && data.age >= 45) s += 15;
+      if (data.hasSavings || data.ownsHome) s += 10;
+      return s;
     }
   },
 
+  entrepreneur: {
+    tier: 'L4',
+    label: '企业主',
+    subtitle: '家企隔离 · 资产保全',
+    color: '#E53935',
+    traits: ['有自己的企业', '担心企业债务影响家庭', '资产混同风险高', '关注税务合规'],
+    corePain: '企业一旦出问题，家里会被掏空',
+    painDepth: '他们见过同行出事——企业欠债、法人被追、老婆孩子跟着遭殃。怕的不是赚不到钱，是一夜回到解放前。最睡不着觉的问题是"我倒了，家人怎么办"。',
+    depthNote: '「我做建材的朋友，去年资金链断了，银行追债追到家里，房子被查封。他老婆跟我哭了一下午。后来他跟我说：'要是早点把家里那笔钱锁进保险里就好了。'——可惜没有后悔药。」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '趸交完成资产隔离，企业资金转入保单合法受保护', scene: '传承+资产隔离' },
+      { product: '终身寿险', reason: '身故金定向传承，不经遗产程序', scene: '家企隔离+身故保障' }
+    ],
+    openingAngles: [
+      { trigger: '聊经营', text: '「做企业这么多年，最担心什么？赚不够还是守不住？」' },
+      { trigger: '聊行业', text: '「身边有没有同行出过事？他们家里人后来怎么样了？」' },
+      { trigger: '聊资产', text: '「企业资金和家庭资金，是放一起还是分开的？」' }
+    ],
+    objections: [
+      { q: '「收益太低」', a: '不比收益——比安全性。做生意的钱承担风险，这笔是"不管发生什么都拿回来的钱"。进攻的钱和躺平的钱不能放一个篮子。' },
+      { q: '「钱要周转」', a: '趸交年金有现金价值，急用可保单贷款，比卖房快、比高利贷便宜。' },
+      { q: '「企业没问题」', a: '风平浪静才建诺亚方舟。等暴风雨来了再建，来不及了。' }
+    ],
+    materials: ['颐享天年计划书（全档）', '家企隔离法商案例', '保单贷款指南', '高家帮企业风控介绍'],
+    successCriteria: '客户说出一个真实的企业财务顾虑，或约高家帮做家企隔离诊断',
+    forbidden: ['不要说你"企业风险很大"', '不要贬低经营能力', '不要用"破产"这种词'],
+    followUp: '「上次聊到企业资金安排，您后来想了没？」',
+    kycMatch: function(data) {
+      let s = 0;
+      if (data.enterprise) s += 40;
+      if (data.coreConcern === 'isolation' || data.coreConcern === 'business') s += 30;
+      if (data.business) s += 20;
+      return s;
+    }
+  },
+
+  // ======================== L5 超高净值 ========================
   inheritance: {
+    tier: 'L5',
     label: '传承需求',
     subtitle: '财富传承 · 身故规划',
-    color: '#8B4513',
+    color: '#8E24AA',
     traits: ['有一定资产积累', '有子女/孙辈', '关注财富怎么留给孩子', '可能有多个子女'],
-    corePain: '辛苦一辈子攒的钱，怎么顺利交到孩子手上，不产生纠纷、不被败掉',
-    painDepth: '他们最怕的不是钱不够，是钱给了孩子反而害了孩子——争产、挥霍、被外人骗走。更怕的是自己走了，钱被国家收走一半（法定继承）。',
-    depthNote: '「我一个客户的父亲走了，三兄妹打了一年官司，最后律师费花了60万，兄妹反目成仇。他跟我说：'早知道买份保险指定受益人就完了'。您说，有必要让孩子走到那一步吗？」',
+    corePain: '一辈子攒的钱，怎么顺利交到孩子手上，不产生纠纷不被败掉',
+    painDepth: '最怕的不是钱不够，是给了孩子反而害了孩子——争产、挥霍、被外人骗。更怕自己走了，钱被别人分走一半（法定继承）。',
+    depthNote: '「客户父亲走了，三兄妹打了一年官司，律师费60万，兄妹反目。他说'早知道买份保险指定受益人就完了'。您说，有必要让孩子走到那一步吗？」',
     productMatch: [
-      { product: '颐享天年快趸年金', reason: '身故金直接赔给指定受益人，不需要继承公证，谁拿钱、拿多少、什么时候拿，全部可控', scene: '定向传承' },
-      { product: '保险金信托', reason: '对接信托后可以设定"孩子结婚拿X万、孩子创业拿X万、孩子40岁拿X万"——防止一次性败光', scene: '传承+防挥霍' }
+      { product: '颐享天年快趸年金', reason: '身故金直接赔给指定受益人，无需继承公证', scene: '定向传承' },
+      { product: '保险金信托', reason: '可设定"孩子结婚拿X万、创业拿X万、40岁拿X万"——防一次性败光', scene: '传承+防挥霍' }
     ],
     openingAngles: [
-      { trigger: '聊子女', text: '「您孩子多大了？以后想让他接您的班，还是自己闯？」' },
-      { trigger: '聊财产安排', text: '「您对以后的财产安排有没有想法？是平分还是有侧重？」' },
-      { trigger: '聊受益人', text: '「您现有保单的受益人是写了谁？法定还是指定？」' }
+      { trigger: '聊子女', text: '「孩子以后想接班还是自己闯？对财产安排有想法吗？」' },
+      { trigger: '聊受益人', text: '「现有保单受益人是法定还是指定？」' }
     ],
     objections: [
-      { q: '「孩子还小，不急」', a: '越早安排越从容。万一发生意外，按法定继承走，孩子未成年的话财产由监护人代管——万一监护人不靠谱呢？您想让孩子跟谁？' },
-      { q: '「我家孩子很懂事，不会争」', a: '孩子懂事最好。但有法律文件比靠人品更可靠。而且保险金信托可以设定"不让孩子的配偶分走"——这个您想过吗？' },
-      { q: '「就那点钱，没必要」', a: '多少钱不是重点，重点是你想留给谁、想怎么给。没有安排就是法定继承——法定继承可能会给到您不想给的人。' }
+      { q: '「孩子还小」', a: '越早安排越从容。万一有意外，孩子未成年财产由监护人代管——监护人不靠谱呢？' },
+      { q: '「孩子很懂事」', a: '最好。但有法律文件比靠人品更可靠。信托还可以设置"不让配偶分走"——想过吗？' },
+      { q: '「没多少钱」', a: '多少钱不重要，重点是留给谁、怎么给。没安排=法定继承，可能给到不想给的人。' }
     ],
-    materials: ['颐享天年计划书（传承版）', '保险金信托介绍', '法定继承 vs 指定继承对比表', '受益人设定指南'],
-    successCriteria: '客户愿意梳理自己的受益人指定情况，或约高家帮做一次传承规划免费诊断',
-    forbidden: ['不要暗示"您会出事"', '不要用"万一您走了"开头', '用"为了以后安排得更清楚"代替'],
-    followUp: '「上次聊到孩子继承您的财产，您有没有查一下保单的受益人是指定还是法定？」',
+    materials: ['颐享天年计划书（传承版）', '保险金信托介绍', '法定 vs 指定对比表', '受益人设定指南'],
+    successCriteria: '客户愿意梳理受益人情况，或约高家帮做传承诊断',
+    forbidden: ['不要暗示"您会出事"', '不要用"万一您走了"开头', '用"为了安排得更清楚"代替'],
+    followUp: '「上次聊到继承的事，您查过保单受益人是指定还是法定吗？」',
     kycMatch: function(data) {
-      if (!data) return 0;
-      let score = 0;
-      if (data.coreConcern === 'inheritance') score += 35;
-      if (data.family && data.family.children) score += 20;
-      if (data.family && data.family.childrenCount >= 2) score += 15;
-      if (data.assets && (data.assets.realEstate || data.assets.highNet)) score += 15;
-      return score;
-    }
-  },
-
-  crossBorder: {
-    label: '跨境需求',
-    subtitle: '跨境资产 · 税务合规',
-    color: '#2C6B9E',
-    traits: ['有境外资产/收入', '子女在国外', '关注CRS合规', '可能有海外身份'],
-    corePain: '资产在国内外分布，不知道怎么做才合规、才安全',
-    painDepth: '他们的资产在多个国家，最怕的是一个国家的税务问题牵连到另一个国家，或者资产冻结了拿不出来。跨境税务问题很敏感，一旦出错可能是高额罚款。',
-    depthNote: '「有位企业家，在国内赚钱，孩子在美国读书，自己在香港有账户。他以为钱分开就没事了，结果CRS一交换，两边税务局都来找他。光请律师解释资金来源就花了40万。」',
-    productMatch: [
-      { product: '颐享天年快趸年金', reason: '境内资产安全配置，人寿保单在CRS框架下申报规则不同——合规且保护隐私', scene: '境内资产配置' },
-      { product: '家族信托', reason: '跨境信托架构可以统一管理多国资产，实现税务合规申报', scene: '跨境信托' }
-    ],
-    openingAngles: [
-      { trigger: '聊子女在海外', text: '「孩子在国外，以后会不会回来？还是打算定居了？」' },
-      { trigger: '聊税务', text: '「您了解CRS吗？您的资产信息会不会被交换？」' },
-      { trigger: '聊资产分布', text: '「您的资产是国内多还是国外多？两边都请专业人士打理了吗？」' }
-    ],
-    objections: [
-      { q: '「我的情况不复杂」', a: '很多人一开始也觉得不复杂，但真正梳理起来才发现很多漏洞。您愿意花30分钟让高家帮跨境律师给您做一个免费诊断吗？' },
-      { q: '「国外有专业人士了」', a: '国内这部分同样重要——两个国家的税务安排要配合好，不然可能双倍纳税。您的国内顾问和国外顾问有沟通过吗？' },
-      { q: '「先看看再说」', a: '可以。我先给您看一个真实案例——一个企业家没做跨境税务规划，最后补税加罚款交了600多万。' }
-    ],
-    materials: ['CRS合规白皮书', '跨境遗产税对比表', '信托架构示意图', '高家帮跨境税务律师团介绍'],
-    successCriteria: '客户同意做一次跨境资产合规诊断（30分钟免费）',
-    forbidden: ['不要给具体的境外税务建议', '不要承诺"跨境资产不交税"', '涉及专业税务问题转高家帮律师团'],
-    followUp: '「上次聊到跨境资产的事，您那边的税务顾问有没有给什么建议？」',
-    kycMatch: function(data) {
-      if (!data) return 0;
-      let score = 0;
-      if (data.crossBorder) score += 40;
-      if (data.coreConcern === 'tax') score += 30;
-      if (data.family && data.family.abroad) score += 25;
-      return score;
+      let s = 0;
+      if (data.coreConcern === 'inheritance' || data.coreConcern === 'trust') s += 35;
+      if (data.family === 'multiple' || data.family === 'children') s += 20;
+      if (data.highNet || data.enterprise) s += 15;
+      return s;
     }
   },
 
   trustInterest: {
+    tier: 'L5',
     label: '信托兴趣',
     subtitle: '家族信托 · 资产隔离',
-    color: '#6A0DAD',
-    traits: ['听说过家族信托', '有设立信托的意向', '担心门槛太高/太复杂', '资产在1000万以上'],
+    color: '#8E24AA',
+    traits: ['听说过信托', '有设立意向', '担心门槛太高', '资产千万+'],
     corePain: '知道信托是好东西，但不知道怎么开始、自己够不够格',
-    painDepth: '他们听说过家族信托是富豪标配，想了解又怕太复杂、费用太高。真正担心的是：万一放进去的钱还能不能动？万一没用怎么办？',
-    depthNote: '「有位做房地产的老板，听朋友说信托好，跑去问银行，银行说家族信托1000万起。他说'我哪有那么多现金'，就放弃了。但其实他每年交的保费就有300万——把这些保单装进保险金信托，一样的效果，100万起。」',
+    painDepth: '听说家族信托是富豪标配，想了解又怕太复杂、费用太高。其实保险金信托100万就能做——和家族信托一个效果。',
+    depthNote: '「房地产老板听人说信托好，跑去问银行说1000万起，他哪来那么多现金？其实他每年交的保费就有300万——把这些保单装进保险金信托，一样的，100万起。」',
     productMatch: [
-      { product: '保险金信托', reason: '门槛低（100万年金即可起设），操作简单，是切入家族信托的最佳入口', scene: '信托入门体验' },
-      { product: '颐享天年快趸年金+信托', reason: '趸交1000万年金→装入保险金信托→1:1家族信托体验', scene: '完整信托架构' }
+      { product: '保险金信托', reason: '门槛低（100万年金起），操作简单，信托入门最佳', scene: '信托入门' },
+      { product: '颐享天年快趸+信托', reason: '趸交1000万→装入保险金信托→完整信托效果', scene: '完整信托架构' }
     ],
     openingAngles: [
-      { trigger: '聊信托', text: '「您了解过信托吗？其实保险金信托和您听说的家族信托，是一回事——但门槛低很多。」' },
-      { trigger: '聊资产保护', text: '「如果有一天您的企业或者婚姻出现问题，您想保护哪些资产？信托就是干这个的。」' },
-      { trigger: '聊传承', text: '「您知道保险金信托可以把身故金分成'30岁领30%、40岁领70%'这样给到孩子吗？」' }
+      { trigger: '聊信托', text: '「您了解过信托吗？其实保险金信托门槛低很多。」' },
+      { trigger: '聊传承', text: '「保险金信托可以把身故金分期给孩子——您说怎么设定？」' }
     ],
     objections: [
-      { q: '「信托门槛是不是很高」', a: '家族信托通常是1000万起，但保险金信托100万就能做。您从保险金信托开始体验，效果好再升级。' },
-      { q: '「太复杂了，搞不懂」', a: '不需要搞懂所有法律细节。您只需要告诉我三个问题：钱给谁？什么时候给？想不想加条件？剩下的高家帮律师团帮您搞定。' },
-      { q: '「放了钱还能动吗」', a: '保单现金价值可以通过保单贷款拿出来，流动性比您想象的好。而且年金从第二年起就每年返钱，不是死钱。' }
+      { q: '「门槛太高」', a: '家族信托1000万起，但保险金信托100万就能做。从保险金信托开始，效果好再升级。' },
+      { q: '「太复杂」', a: '不用懂所有细节。告诉我：钱给谁？什么时候给？想加条件吗？剩下高家帮律师搞定。' },
+      { q: '「钱还能动吗」', a: '现金价值可保单贷款，流动性比您想象的好。年金从第二年起每年返钱，不是死钱。' }
     ],
-    materials: ['保险金信托介绍', '家族信托 vs 保险金信托对比表', '信托案例集（3个真实案例）', '高家帮信托律师团介绍'],
-    successCriteria: '客户愿意参加一次信托沙龙/面谈，或者直接做一次保险金信托结构设计',
-    forbidden: ['不要用"财富传承"这种抽象词开头', '不要承诺信托100%避债——要说明合法前提', '不要说"您这种资产量必须做信托"'],
-    followUp: '「上次聊到信托的事，您有没有想一下，如果是您来做这个信托，受益人想写谁？」',
+    materials: ['保险金信托介绍', '家族信托vs保险金信托对比', '信托案例集', '高家帮信托律师团介绍'],
+    successCriteria: '客户愿意参加信托沙龙/面谈，或直接做保险金信托设计',
+    forbidden: ['不要用"财富传承"抽象词开头', '不要承诺信托100%避债', '不要说"您必须做信托"'],
+    followUp: '「上次聊到信托，您想了受益人想写谁吗？」',
     kycMatch: function(data) {
-      if (!data) return 0;
-      let score = 0;
-      if (data.coreConcern === 'trust') score += 35;
-      if (data.assets && data.assets.highNet) score += 25;
-      if (data.purchaseIntention === 'high') score += 20;
-      if (data.assets && data.assets.financial) score += 10;
-      return score;
+      let s = 0;
+      if (data.coreConcern === 'trust' || data.coreConcern === 'inheritance') s += 35;
+      if (data.highNet || data.enterprise) s += 25;
+      if (data.purchaseIntention === 'high') s += 20;
+      return s;
+    }
+  },
+
+  crossBorder: {
+    tier: 'L5',
+    label: '跨境需求',
+    subtitle: '跨境资产 · 税务合规',
+    color: '#8E24AA',
+    traits: ['有境外资产/收入', '子女在国外', '关注CRS合规', '可能有海外身份'],
+    corePain: '资产在国内外分布，不知道怎么做才合规安全',
+    painDepth: '资产在多个国家，最怕一个国家的税务问题牵连到另一个国家。跨境税务问题很敏感，一旦出错可能是高额罚款。',
+    depthNote: '「一老板在国内赚钱、孩子在美国读书、自己在香港有账户。他以为钱分开就没事了，CRS一交换，两边税务局都来找他。解释资金来源就花了40万。」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '境内资产安全配置，CRS框架下人寿保单申报规则不同', scene: '境内资产配置' },
+      { product: '家族信托', reason: '跨境信托架构统一管理多国资产', scene: '跨境信托' }
+    ],
+    openingAngles: [
+      { trigger: '聊子女', text: '「孩子在国外以后打算回来还是定居？」' },
+      { trigger: '聊税务', text: '「您了解CRS吗？资产信息会被交换吗？」' }
+    ],
+    objections: [
+      { q: '「不复杂」', a: '很多人一开始也觉得不复杂，梳理才发现漏洞。要不要约高家帮做免费诊断？' },
+      { q: '「国外有顾问」', a: '国内国外要配合，不然可能双倍纳税。两边沟通了吗？' }
+    ],
+    materials: ['CRS合规白皮书', '跨境遗产税对比表', '高家帮跨境税务律师团介绍'],
+    successCriteria: '客户同意做一次跨境资产合规诊断',
+    forbidden: ['不要给具体境外税务建议', '不要承诺"跨境资产不交税"'],
+    followUp: '「上次聊到跨境资产，那边顾问给建议了吗？」',
+    kycMatch: function(data) {
+      let s = 0;
+      if (data.crossBorder) s += 40;
+      if (data.coreConcern === 'trust' || data.coreConcern === 'inheritance') s += 20;
+      if (data.highNet) s += 15;
+      return s;
     }
   }
 };
@@ -731,10 +968,13 @@ function detectProfileFromKYC(data) {
   for (const [key, profile] of Object.entries(PROFILES)) {
     if (typeof profile.kycMatch === 'function') {
       const s = profile.kycMatch(data);
-      if (s > best.score) { best = { key, score: s }; }
+      // Slight randomness in tiebreaking just for demo effect
+      if (s > best.score || (s === best.score && s > 0 && Math.random() > 0.5)) {
+        best = { key, score: s };
+      }
     }
   }
-  return best.score > 20 ? best.key : null;
+  return best.score > 15 ? best.key : null;
 }
 
 // ===== Tab switching =====
@@ -752,14 +992,14 @@ function buildActionCard(name, profileKey, extraInfo) {
   if (!p) return;
   const info = extraInfo ? `<div style="margin-bottom:10px;font-size:13px;color:#666;background:#F9F9F9;padding:8px 12px;border-radius:6px">📝 补充信息：${escapeHtml(extraInfo)}</div>` : '';
 
-  document.getElementById('cardBadge').textContent = `${p.label} · ${p.subtitle}`;
+  document.getElementById('cardBadge').textContent = `${p.tier} ${p.label} · ${p.subtitle}`;
 
   const html = `
     <!-- 客户画像 -->
     <div class="card-section">
       <div class="card-section-title"><span class="icon">🎯</span> 客户一句话画像</div>
       <div class="card-text">
-        <strong>${escapeHtml(name)}</strong> 是典型的<strong>${p.label}</strong>客户。
+        <strong>${escapeHtml(name)}</strong> 属于<strong>${p.tier} · ${p.label}</strong>类型客户。
         ${p.traits.map(t => '▸ ' + t).join(' · ')}
       </div>
     </div>
@@ -807,7 +1047,7 @@ function buildActionCard(name, profileKey, extraInfo) {
 
     <!-- 开篇话术 -->
     <div class="card-section">
-      <div class="card-section-title"><span class="icon">🗣️</span> 开篇话术（选一个，不要一上来讲产品）</div>
+      <div class="card-section-title"><span class="icon">🗣️</span> 开篇话术（选一个来切入，不要一上来就讲产品）</div>
       ${p.openingAngles.map((o, i) => `
         <div style="margin-bottom:6px;padding:8px 12px;background:${i%2===0?'#F9F9F9':'#fff'};border-radius:6px;border-left:3px solid var(--orange)">
           <div style="font-size:12px;color:var(--gray);margin-bottom:2px">【切入：${o.trigger}】</div>
@@ -825,9 +1065,9 @@ function buildActionCard(name, profileKey, extraInfo) {
       <div style="font-size:12px;color:var(--gray);margin-top:4px">☝️ 点击每一项可以标记为"已准备"</div>
     </div>
 
-    <!-- 追访问题 -->
+    <!-- 追访 -->
     <div class="card-section">
-      <div class="card-section-title"><span class="icon">🔄</span> 追访问题（如果今天没签单，下次见面第一句话）</div>
+      <div class="card-section-title"><span class="icon">🔄</span> 追访问题（今天没签单，下次见面的第一句话）</div>
       <div class="card-highlight">
         💬 ${p.followUp}
       </div>
@@ -845,7 +1085,7 @@ function buildActionCard(name, profileKey, extraInfo) {
 
   document.getElementById('cardBody').innerHTML = html;
 
-  // Add checklist toggle
+  // Checklist toggle
   document.querySelectorAll('.card-list li.checkable').forEach(li => {
     li.addEventListener('click', function() {
       this.classList.toggle('checked');
@@ -887,34 +1127,27 @@ function generateFromKYC() {
     return;
   }
 
-  // Collect KYC data
   const kycData = {
     age: parseInt(document.getElementById('kycAge').value) || 0,
-    family: {},
-    assets: {},
-    coreConcern: document.getElementById('kycConcern').value,
+    incomeLevel: document.getElementById('kycIncome').value,
+    coreConcern: document.getElementById('kycNeed').value,
+    family: document.getElementById('kycFamily').value,
     purchaseIntention: document.getElementById('kycIntention').value
   };
 
-  const familyVal = document.getElementById('kycFamily').value;
-  if (familyVal === 'children') kycData.family.children = true;
-  if (familyVal === 'multiple') { kycData.family.children = true; kycData.family.childrenCount = 2; }
-  if (familyVal === 'abroad') { kycData.family.children = true; kycData.family.abroad = true; }
-
   document.querySelectorAll('.kyc-chips:checked').forEach(cb => {
-    kycData.assets[cb.value] = true;
+    kycData[cb.value] = true;
   });
 
-  // Check JSON paste
   const jsonStr = document.getElementById('kycJson').value.trim();
   if (jsonStr) {
     try {
       const parsed = JSON.parse(jsonStr);
       Object.assign(kycData, parsed);
-      document.getElementById('kycResult').textContent = '✅ KYC数据解析成功！已合并到下方参数。';
+      document.getElementById('kycResult').textContent = '✅ KYC数据解析成功！已合并。';
       document.getElementById('kycResult').classList.add('show');
     } catch(e) {
-      document.getElementById('kycResult').textContent = '❌ JSON解析失败：' + e.message + '，请检查格式';
+      document.getElementById('kycResult').textContent = '❌ JSON解析失败：' + e.message;
       document.getElementById('kycResult').classList.add('show');
       document.getElementById('kycResult').style.background = '#FFEBEE';
       document.getElementById('kycResult').style.color = '#C0392B';
@@ -922,34 +1155,28 @@ function generateFromKYC() {
     }
   }
 
-  // Auto-detect profile
   const detectedProfile = detectProfileFromKYC(kycData);
-  const profileKey = detectedProfile || 'entrepreneur'; // 默认企业主
+  const profileKey = detectedProfile || 'newWorker';
 
   const profile = PROFILES[profileKey];
-  const extraInfo = `KYC分析结果：${profile.label}画像（自动匹配度${detectedProfile?'高':'中'}) · 核心关切：${document.querySelector('#kycConcern option:checked').textContent || '未指定'} · 购买意愿：${document.querySelector('#kycIntention option:checked').textContent || '未指定'}`;
+  const extraInfo = `KYC分析：${profile.tier} ${profile.label}画像 · 需求：${document.querySelector('#kycNeed option:checked')?.textContent?.split('—')[0]?.trim() || '未指定'}`;
 
   buildActionCard(name, profileKey, extraInfo);
 }
 
-// ===== Share via WeChat =====
+// ===== Share =====
 function shareViaWeChat() {
-  const card = document.getElementById('cardBody');
-  const text = card ? card.innerText.substring(0, 500) + '……' : '访前行动卡';
-  // Copy text to clipboard for WeChat sharing
   copyToClipboard();
-  alert('✅ 内容已复制到剪贴板！\n\n发送方法：\n1. 打开微信\n2. 粘贴到聊天框发送\n\n如果对方是长图模式，建议截图后发送。');
+  alert('✅ 已复制到剪贴板！打开微信粘贴即可发送。');
 }
 
-// ===== Copy to clipboard =====
 function copyToClipboard() {
   const card = document.getElementById('cardBody');
   if (!card) return;
-  const text = `📋 访前行动卡\n` + card.innerText.trim();
+  const text = '📋 访前行动卡\n' + card.innerText.trim();
   navigator.clipboard.writeText(text).then(() => {
-    alert('✅ 已复制到剪贴板！\n可以直接粘贴到微信发给业务员。');
+    alert('✅ 已复制到剪贴板！');
   }).catch(() => {
-    // Fallback for older browsers
     const ta = document.createElement('textarea');
     ta.value = text;
     document.body.appendChild(ta);
@@ -960,7 +1187,7 @@ function copyToClipboard() {
   });
 }
 
-// ===== Enter key support =====
+// ===== Enter key =====
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Enter') {
     const active = document.querySelector('.tab-content.active');
@@ -969,12 +1196,11 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
-// ===== Auto-demo on page load =====
+// ===== Auto demo on load =====
 window.addEventListener('load', function() {
-  // Pre-fill demo data
-  document.getElementById('customerName').value = '张总';
-  document.getElementById('customerProfile').value = 'entrepreneur';
-  document.getElementById('extraInfo').value = '客户做制造业，50岁，有两个孩子，上次聊到企业债务问题';
+  document.getElementById('customerName').value = '小刘';
+  document.getElementById('customerProfile').value = 'newWorker';
+  document.getElementById('extraInfo').value = '月薪6000，刚工作2年，每个月工资花光，想存钱但不知道从哪开始';
 });
 </script>
 </body>
