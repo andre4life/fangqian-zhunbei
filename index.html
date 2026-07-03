@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>访前行动卡 — 展业小助手</title>
+<style>
+:root {
+  --deep-blue: #1F3864;
+  --orange: #C05523;
+  --blue: #0000FF;
+  --light-bg: #F5F7FA;
+  --card-bg: #FFFFFF;
+  --border: #D9D9D9;
+  --success: #2D7D46;
+  --warning: #D4A017;
+  --danger: #C0392B;
+  --gray: #666;
+  --light-gray: #F2F2F2;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Microsoft YaHei', '微软雅黑', system-ui, sans-serif;
+  background: var(--light-bg);
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.header {
+  background: var(--deep-blue);
+  color: #fff;
+  padding: 20px 24px;
+  text-align: center;
+}
+.header h1 { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+.header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+
+/* ===== Container ===== */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ===== Tabs ===== */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.tab-btn {
+  flex: 1;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  background: #fff;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+}
+.tab-btn.active {
+  color: var(--deep-blue);
+  border-bottom-color: var(--deep-blue);
+  background: #F0F4FF;
+}
+.tab-btn:hover { background: #F5F7FA; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ===== Card / Section ===== */
+.section-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--deep-blue);
+  border-bottom: 2px solid var(--deep-blue);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+/* ===== Form ===== */
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 4px;
+}
+.form-group label .hint {
+  font-weight: 400;
+  color: var(--gray);
+  font-size: 12px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--deep-blue);
+  box-shadow: 0 0 0 3px rgba(31,56,100,0.1);
+}
+textarea { min-height: 80px; resize: vertical; }
+
+/* ===== Buttons ===== */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--deep-blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover { background: #152a4d; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 8px 18px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: #9e4419; }
+.btn-outline {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1.5px solid var(--deep-blue);
+  color: var(--deep-blue);
+  background: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: #ECF0F7; }
+
+/* ===== Action Card Output ===== */
+.card-output {
+  display: none;
+  margin-top: 20px;
+}
+.card-output.show { display: block; }
+
+.action-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.card-header {
+  background: var(--deep-blue);
+  color: #fff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-header h2 { font-size: 18px; letter-spacing: 2px; }
+.card-header .card-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.card-body { padding: 20px; }
+.card-section { margin-bottom: 18px; }
+.card-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange);
+  border-left: 4px solid var(--orange);
+  padding-left: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-section-title .icon { font-size: 16px; }
+.card-text { font-size: 14px; color: #444; line-height: 1.7; }
+.card-text strong { color: var(--deep-blue); }
+.card-list { list-style: none; padding: 0; }
+.card-list li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  font-size: 14px;
+  color: #444;
+}
+.card-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.card-list li.checkable { cursor: pointer; }
+.card-list li.checkable::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--deep-blue);
+  border-radius: 3px;
+  background: #fff;
+  top: 8px;
+  left: 0;
+  transition: all 0.2s;
+}
+.card-list li.checkable.checked::before {
+  background: var(--deep-blue);
+  border-color: var(--deep-blue);
+}
+.card-list li.checkable.checked::after {
+  content: '✓';
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  color: #fff;
+  font-size: 12px;
+}
+.card-list li.checkable.checked { opacity: 0.6; text-decoration: line-through; }
+.card-highlight {
+  background: #FFF8E1;
+  border-left: 4px solid var(--orange);
+  padding: 12px 14px;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  color: #444;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.card-highlight .label {
+  font-weight: 700;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 4px;
+}
+.card-forbidden {
+  background: #FFEBEE;
+  border-left: 4px solid var(--danger);
+  padding: 12px 14px;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  color: #444;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.card-forbidden .label {
+  font-weight: 700;
+  color: var(--danger);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.card-objection {
+  background: var(--light-gray);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.card-objection .q {
+  font-weight: 700;
+  color: var(--deep-blue);
+  margin-bottom: 2px;
+}
+.card-objection .a { color: #555; font-size: 13px; }
+
+.card-footer {
+  background: var(--light-gray);
+  padding: 14px 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== KYC JSON mode ===== */
+.kyc-hint {
+  background: #E8F4FD;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  color: #2C6B9E;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.kyc-hint strong { display: block; margin-bottom: 4px; }
+.kyc-result {
+  display: none;
+  background: #E8F8E8;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--success);
+  margin-bottom: 14px;
+}
+.kyc-result.show { display: block; }
+
+/* ===== Extra ===== */
+.loading-spinner {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+.loading-spinner.show { display: block; }
+.loading-spinner .spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--deep-blue);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin: 0 auto 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Print ===== */
+@media print {
+  body { background: #fff; }
+  .header, .tabs, .tab-content:not(.active), .card-footer, .btn-primary { display: none !important; }
+  .tab-content.active { display: block !important; }
+  .card-output { display: block !important; }
+  .action-card { box-shadow: none; border: 1px solid #ddd; }
+  .container { max-width: 100%; padding: 0; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .header h1 { font-size: 18px; }
+  .tab-btn { font-size: 12px; padding: 10px 4px; }
+  .card-body { padding: 14px; }
+  .card-header { flex-direction: column; gap: 6px; text-align: center; }
+  .card-header h2 { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📋 访前行动卡</h1>
+  <p>见客户前，花30秒看一眼——本次拜访的核心都在这里</p>
+</div>
+
+<div class="container">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('quick')">⚡ 快速生成</button>
+    <button class="tab-btn" onclick="switchTab('kyc')">📊 从KYC生成</button>
+  </div>
+
+  <!-- ===== TAB 1: 快速生成 ===== -->
+  <div id="tab-quick" class="tab-content active">
+    <div class="section-card">
+      <div class="section-title">客户信息</div>
+      <div class="form-group">
+        <label>客户姓名</label>
+        <input type="text" id="customerName" placeholder="例：张总、王姐" value="">
+      </div>
+      <div class="form-group">
+        <label>客户画像 <span class="hint">（选一个最接近的类型）</span></label>
+        <select id="customerProfile">
+          <option value="">— 请选择 —</option>
+          <option value="entrepreneur">🏭 企业主 — 家企隔离 · 资产保全</option>
+          <option value="retirement">🧓 养老康养 — 品质养老 · 医疗保障</option>
+          <option value="inheritance">👨‍👩‍👧‍👦 传承需求 — 财富传承 · 身故规划</option>
+          <option value="crossBorder">🌏 跨境需求 — 跨境资产 · 税务合规</option>
+          <option value="trustInterest">🏦 信托兴趣 — 家族信托 · 资产隔离</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>补充信息 <span class="hint">（可选：客户关注点、之前聊过什么等）</span></label>
+        <textarea id="extraInfo" placeholder="例：客户50岁，做制造业，有两个孩子，上次聊到企业债务风险……"></textarea>
+      </div>
+      <button class="btn-primary" onclick="generateQuick()">🚀 生成行动卡</button>
+    </div>
+  </div>
+
+  <!-- ===== TAB 2: 从KYC生成 ===== -->
+  <div id="tab-kyc" class="tab-content">
+    <div class="section-card">
+      <div class="section-title">KYC问卷数据</div>
+      <div class="kyc-hint">
+        <strong>📖 怎么用？</strong>
+        方法一：把KYC问卷的结果（JSON格式）粘贴到下面，系统自动解析客户画像并生成行动卡。<br>
+        方法二：如果你还没有完整的KYC数据，可以手工填写下方关键字段，也能生成有深度的行动卡。
+      </div>
+      <div class="form-group">
+        <label>粘贴KYC结果（JSON） <span class="hint">可选</span></label>
+        <textarea id="kycJson" placeholder='{"basicInfo":{"name":"张总","age":52},"family":{"hasChildren":true,"childrenCount":2},"assets":{"enterprise":true},"riskPerception":{"enterpriseRisk":true},"coreConcern":"家企隔离","purchaseIntention":"high"}'></textarea>
+      </div>
+      <div id="kycResult" class="kyc-result"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+        <div class="form-group">
+          <label>客户姓名</label>
+          <input type="text" id="kycName" placeholder="张总">
+        </div>
+        <div class="form-group">
+          <label>年龄</label>
+          <input type="number" id="kycAge" placeholder="45-65">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>家庭情况</label>
+        <select id="kycFamily">
+          <option value="">— 请选择 —</option>
+          <option value="children">有子女</option>
+          <option value="multiple">多个子女</option>
+          <option value="abroad">子女在国外</option>
+          <option value="single">无子女</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>资产特征 <span class="hint">可多选</span></label>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="enterprise"> 有企业</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="realEstate"> 多套房产</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="crossBorder"> 跨境资产</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="financial"> 金融资产多</label>
+          <label class="chip-label"><input type="checkbox" class="kyc-chips" value="highNet"> 高净值</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>核心关切</label>
+        <select id="kycConcern">
+          <option value="">— 请选择 —</option>
+          <option value="isolation">家企隔离 / 企业债务风险</option>
+          <option value="retirement">养老储备 / 退休生活品质</option>
+          <option value="inheritance">财富传承 / 子女继承</option>
+          <option value="tax">税务合规 / 跨境资产</option>
+          <option value="trust">信托架构 / 资产保护</option>
+          <option value="medical">医疗健康 / 养老资源</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>购买意愿</label>
+        <select id="kycIntention">
+          <option value="">— 请选择 —</option>
+          <option value="high">强意愿 — 客户主动问过产品</option>
+          <option value="medium">中等 — 有需求但没主动提</option>
+          <option value="low">低意愿 — 只是了解看看</option>
+          <option value="unknown">不确定</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="generateFromKYC()">🚀 从KYC生成行动卡</button>
+    </div>
+  </div>
+
+  <!-- ===== Loading ===== -->
+  <div id="loadingSpinner" class="loading-spinner">
+    <div class="spinner"></div>
+    <div>正在生成行动卡…</div>
+  </div>
+
+  <!-- ===== Output ===== -->
+  <div id="cardOutput" class="card-output">
+    <div class="action-card" id="actionCard">
+      <div class="card-header">
+        <h2>📋 访前行动卡</h2>
+        <span class="card-badge" id="cardBadge">企业主 · 家企隔离</span>
+      </div>
+      <div class="card-body" id="cardBody">
+        <!-- Dynamically generated -->
+      </div>
+      <div class="card-footer">
+        <button class="btn-secondary" onclick="window.print()">🖨️ 打印</button>
+        <button class="btn-outline" onclick="copyToClipboard()">📋 复制文本</button>
+        <button class="btn-outline" onclick="shareViaWeChat()">💬 发送给业务员</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fff;
+}
+.chip-label:has(input:checked) {
+  border-color: var(--deep-blue);
+  background: #ECF0F7;
+}
+.chip-label input { width: auto; }
+</style>
+
+<script>
+// =================================================================
+// 5大客户画像 × 产品映射 × 异议处理 × 全深度数据
+// =================================================================
+const PROFILES = {
+  entrepreneur: {
+    label: '企业主',
+    subtitle: '家企隔离 · 资产保全',
+    color: '#1F3864',
+    traits: ['有自己的企业/公司', '担心企业债务影响家庭', '资产混同风险高', '关注税务合规'],
+    corePain: '企业一旦出问题，家里会被掏空',
+    painDepth: '他们见过同行出事——企业欠债、法人被追、老婆孩子跟着遭殃。怕的不是赚钱难，是一夜回到解放前。',
+    depthNote: '「我那个做建材的朋友，去年疫情资金链断了，银行追债追到家里，房子都被查封了。他老婆跟我哭了一下午……您说这事谁能想到？」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '趸交完成资产隔离，企业资金一次性转入，合法架构下保单不受债务追偿', scene: '传承+资产隔离' },
+      { product: '终身寿险', reason: '身故金定向传承，不经遗产程序，受益人直接拿钱', scene: '家企隔离+身故保障' }
+    ],
+    openingAngles: [
+      { trigger: '聊企业经营', text: '「张总，您做企业这么多年，最担心的是什么？是赚不够，还是守不住？」' },
+      { trigger: '聊行业形势', text: '「这两年行业洗牌快，身边有没有同行出过事？他们家里人后来怎么样了？」' },
+      { trigger: '聊资产配置', text: '「企业资金和家庭资金，您是放在一起的，还是分开的？」' }
+    ],
+    objections: [
+      { q: '「收益太低了，不如做生意」', a: '不要比收益——比安全性。您做生意的钱承担风险，这笔钱是"不管发生什么都拿回来的钱"。做生意的钱和躺平的钱，不能放一个篮子里。' },
+      { q: '「钱要周转用，不能锁死」', a: '趸交年金有现金价值，需要用钱可以保单贷款，不影响保障。比卖房子周转快多了，比借高利贷便宜多了。' },
+      { q: '「企业目前没问题，不急」', a: '风平浪静的时候才建诺亚方舟。等暴风雨来了再建，来不及了——到时候银行抽贷、资产冻结，想买都买不了。' }
+    ],
+    materials: ['颐享天年计划书（1000万/108万/40万三档）', '家企隔离法商案例（保险法第×条）', '保单贷款操作指南', '高家帮企业风控介绍'],
+    successCriteria: '客户说出一个真实的企业财务顾虑，或同意让高家帮律师团做一次家企隔离免费诊断',
+    forbidden: ['不要说"你这企业风险很大"——企业在老板心里是孩子', '不要贬低企业经营能力', '不要用"破产"这种词'],
+    followUp: '「上次聊到企业资金怎么安排的问题，您后来想了没有？」',
+    kycMatch: function(data) {
+      if (!data) return 0;
+      let score = 0;
+      if (data.enterprise) score += 40;
+      if (data.coreConcern === 'isolation') score += 30;
+      if (data.assets && data.assets.enterprise) score += 40;
+      if (data.riskPerception && data.riskPerception.enterpriseRisk) score += 20;
+      return score;
+    }
+  },
+
+  retirement: {
+    label: '养老康养',
+    subtitle: '品质养老 · 医疗保障',
+    color: '#2D7D46',
+    traits: ['45岁以上', '关注退休生活质量', '对社保养老金不放心', '可能有慢性病'],
+    corePain: '老了以后钱不够花，还要给儿女添负担',
+    painDepth: '他们算过社保能领多少——那点钱够吃饭，但不够看病、不够请护工、更不够到处旅游。最怕的是老了成为孩子的包袱。',
+    depthNote: '「我认识一个阿姨，退休金3500，去年摔了一跤，请护工一个月6000，儿女两个人凑钱给她请。她跟我说：'我这辈子最对不起的就是孩子'——您说这话听着扎不扎心？」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '一次性投入，55岁起按月领钱，活多久领多久，和生命等长', scene: '品质养老' },
+      { product: '平安家医居家焕新', reason: '居家养老+医疗绿通，看病不排队，在家就能看医生', scene: '医疗+养老' }
+    ],
+    openingAngles: [
+      { trigger: '聊退休计划', text: '「您打算什么时候退休？退休以后想过什么样的日子？」' },
+      { trigger: '聊社保', text: '「您算过社保退休能领多少吗？够不够您现在每个月开销？」' },
+      { trigger: '聊儿女', text: '「您最不想给儿女添什么麻烦？是看病花钱，还是日常生活需要人照顾？」' }
+    ],
+    objections: [
+      { q: '「社保够了，用不着」', a: '社保是保基本生活的。您每月开销5000，社保能领2500——这50%的缺口谁补？您想要退休后的生活打几折？' },
+      { q: '「还早，不着急」', a: '现在存钱是"时间换空间"——45岁存100万到65岁，比55岁存100万到65岁，多了10年复利滚存。同样的钱，早存比晚存多拿20%以上。' },
+      { q: '「收益太低」', a: '养老钱要的不是收益，是确定性。这笔钱到您65岁的时候一定在、不能亏损、不能挪用。股票涨了你能花吗？跌了你敢花吗？' }
+    ],
+    materials: ['颐享天年计划书（108万/40万版）', '养老需求测算表', '平安家医服务介绍', '居家焕新权益清单'],
+    successCriteria: '让客户算出"退休后每个月还差多少钱"，并认可年金是对冲缺口的方法',
+    forbidden: ['不要吓唬说"社保要崩了"', '不要用"老了没人管"制造焦虑', '不要攻击社保制度'],
+    followUp: '「上次我们聊到退休生活，您有没有算一下，每个月除了社保还想要多少补充？」',
+    kycMatch: function(data) {
+      if (!data) return 0;
+      let score = 0;
+      if (data.age && data.age >= 45) score += 20;
+      if (data.coreConcern === 'retirement') score += 35;
+      if (data.coreConcern === 'medical') score += 15;
+      if (data.family && data.family.children && data.assets && !data.assets.enterprise) score += 15;
+      return score;
+    }
+  },
+
+  inheritance: {
+    label: '传承需求',
+    subtitle: '财富传承 · 身故规划',
+    color: '#8B4513',
+    traits: ['有一定资产积累', '有子女/孙辈', '关注财富怎么留给孩子', '可能有多个子女'],
+    corePain: '辛苦一辈子攒的钱，怎么顺利交到孩子手上，不产生纠纷、不被败掉',
+    painDepth: '他们最怕的不是钱不够，是钱给了孩子反而害了孩子——争产、挥霍、被外人骗走。更怕的是自己走了，钱被国家收走一半（法定继承）。',
+    depthNote: '「我一个客户的父亲走了，三兄妹打了一年官司，最后律师费花了60万，兄妹反目成仇。他跟我说：'早知道买份保险指定受益人就完了'。您说，有必要让孩子走到那一步吗？」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '身故金直接赔给指定受益人，不需要继承公证，谁拿钱、拿多少、什么时候拿，全部可控', scene: '定向传承' },
+      { product: '保险金信托', reason: '对接信托后可以设定"孩子结婚拿X万、孩子创业拿X万、孩子40岁拿X万"——防止一次性败光', scene: '传承+防挥霍' }
+    ],
+    openingAngles: [
+      { trigger: '聊子女', text: '「您孩子多大了？以后想让他接您的班，还是自己闯？」' },
+      { trigger: '聊财产安排', text: '「您对以后的财产安排有没有想法？是平分还是有侧重？」' },
+      { trigger: '聊受益人', text: '「您现有保单的受益人是写了谁？法定还是指定？」' }
+    ],
+    objections: [
+      { q: '「孩子还小，不急」', a: '越早安排越从容。万一发生意外，按法定继承走，孩子未成年的话财产由监护人代管——万一监护人不靠谱呢？您想让孩子跟谁？' },
+      { q: '「我家孩子很懂事，不会争」', a: '孩子懂事最好。但有法律文件比靠人品更可靠。而且保险金信托可以设定"不让孩子的配偶分走"——这个您想过吗？' },
+      { q: '「就那点钱，没必要」', a: '多少钱不是重点，重点是你想留给谁、想怎么给。没有安排就是法定继承——法定继承可能会给到您不想给的人。' }
+    ],
+    materials: ['颐享天年计划书（传承版）', '保险金信托介绍', '法定继承 vs 指定继承对比表', '受益人设定指南'],
+    successCriteria: '客户愿意梳理自己的受益人指定情况，或约高家帮做一次传承规划免费诊断',
+    forbidden: ['不要暗示"您会出事"', '不要用"万一您走了"开头', '用"为了以后安排得更清楚"代替'],
+    followUp: '「上次聊到孩子继承您的财产，您有没有查一下保单的受益人是指定还是法定？」',
+    kycMatch: function(data) {
+      if (!data) return 0;
+      let score = 0;
+      if (data.coreConcern === 'inheritance') score += 35;
+      if (data.family && data.family.children) score += 20;
+      if (data.family && data.family.childrenCount >= 2) score += 15;
+      if (data.assets && (data.assets.realEstate || data.assets.highNet)) score += 15;
+      return score;
+    }
+  },
+
+  crossBorder: {
+    label: '跨境需求',
+    subtitle: '跨境资产 · 税务合规',
+    color: '#2C6B9E',
+    traits: ['有境外资产/收入', '子女在国外', '关注CRS合规', '可能有海外身份'],
+    corePain: '资产在国内外分布，不知道怎么做才合规、才安全',
+    painDepth: '他们的资产在多个国家，最怕的是一个国家的税务问题牵连到另一个国家，或者资产冻结了拿不出来。跨境税务问题很敏感，一旦出错可能是高额罚款。',
+    depthNote: '「有位企业家，在国内赚钱，孩子在美国读书，自己在香港有账户。他以为钱分开就没事了，结果CRS一交换，两边税务局都来找他。光请律师解释资金来源就花了40万。」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '境内资产安全配置，人寿保单在CRS框架下申报规则不同——合规且保护隐私', scene: '境内资产配置' },
+      { product: '家族信托', reason: '跨境信托架构可以统一管理多国资产，实现税务合规申报', scene: '跨境信托' }
+    ],
+    openingAngles: [
+      { trigger: '聊子女在海外', text: '「孩子在国外，以后会不会回来？还是打算定居了？」' },
+      { trigger: '聊税务', text: '「您了解CRS吗？您的资产信息会不会被交换？」' },
+      { trigger: '聊资产分布', text: '「您的资产是国内多还是国外多？两边都请专业人士打理了吗？」' }
+    ],
+    objections: [
+      { q: '「我的情况不复杂」', a: '很多人一开始也觉得不复杂，但真正梳理起来才发现很多漏洞。您愿意花30分钟让高家帮跨境律师给您做一个免费诊断吗？' },
+      { q: '「国外有专业人士了」', a: '国内这部分同样重要——两个国家的税务安排要配合好，不然可能双倍纳税。您的国内顾问和国外顾问有沟通过吗？' },
+      { q: '「先看看再说」', a: '可以。我先给您看一个真实案例——一个企业家没做跨境税务规划，最后补税加罚款交了600多万。' }
+    ],
+    materials: ['CRS合规白皮书', '跨境遗产税对比表', '信托架构示意图', '高家帮跨境税务律师团介绍'],
+    successCriteria: '客户同意做一次跨境资产合规诊断（30分钟免费）',
+    forbidden: ['不要给具体的境外税务建议', '不要承诺"跨境资产不交税"', '涉及专业税务问题转高家帮律师团'],
+    followUp: '「上次聊到跨境资产的事，您那边的税务顾问有没有给什么建议？」',
+    kycMatch: function(data) {
+      if (!data) return 0;
+      let score = 0;
+      if (data.crossBorder) score += 40;
+      if (data.coreConcern === 'tax') score += 30;
+      if (data.family && data.family.abroad) score += 25;
+      return score;
+    }
+  },
+
+  trustInterest: {
+    label: '信托兴趣',
+    subtitle: '家族信托 · 资产隔离',
+    color: '#6A0DAD',
+    traits: ['听说过家族信托', '有设立信托的意向', '担心门槛太高/太复杂', '资产在1000万以上'],
+    corePain: '知道信托是好东西，但不知道怎么开始、自己够不够格',
+    painDepth: '他们听说过家族信托是富豪标配，想了解又怕太复杂、费用太高。真正担心的是：万一放进去的钱还能不能动？万一没用怎么办？',
+    depthNote: '「有位做房地产的老板，听朋友说信托好，跑去问银行，银行说家族信托1000万起。他说'我哪有那么多现金'，就放弃了。但其实他每年交的保费就有300万——把这些保单装进保险金信托，一样的效果，100万起。」',
+    productMatch: [
+      { product: '保险金信托', reason: '门槛低（100万年金即可起设），操作简单，是切入家族信托的最佳入口', scene: '信托入门体验' },
+      { product: '颐享天年快趸年金+信托', reason: '趸交1000万年金→装入保险金信托→1:1家族信托体验', scene: '完整信托架构' }
+    ],
+    openingAngles: [
+      { trigger: '聊信托', text: '「您了解过信托吗？其实保险金信托和您听说的家族信托，是一回事——但门槛低很多。」' },
+      { trigger: '聊资产保护', text: '「如果有一天您的企业或者婚姻出现问题，您想保护哪些资产？信托就是干这个的。」' },
+      { trigger: '聊传承', text: '「您知道保险金信托可以把身故金分成'30岁领30%、40岁领70%'这样给到孩子吗？」' }
+    ],
+    objections: [
+      { q: '「信托门槛是不是很高」', a: '家族信托通常是1000万起，但保险金信托100万就能做。您从保险金信托开始体验，效果好再升级。' },
+      { q: '「太复杂了，搞不懂」', a: '不需要搞懂所有法律细节。您只需要告诉我三个问题：钱给谁？什么时候给？想不想加条件？剩下的高家帮律师团帮您搞定。' },
+      { q: '「放了钱还能动吗」', a: '保单现金价值可以通过保单贷款拿出来，流动性比您想象的好。而且年金从第二年起就每年返钱，不是死钱。' }
+    ],
+    materials: ['保险金信托介绍', '家族信托 vs 保险金信托对比表', '信托案例集（3个真实案例）', '高家帮信托律师团介绍'],
+    successCriteria: '客户愿意参加一次信托沙龙/面谈，或者直接做一次保险金信托结构设计',
+    forbidden: ['不要用"财富传承"这种抽象词开头', '不要承诺信托100%避债——要说明合法前提', '不要说"您这种资产量必须做信托"'],
+    followUp: '「上次聊到信托的事，您有没有想一下，如果是您来做这个信托，受益人想写谁？」',
+    kycMatch: function(data) {
+      if (!data) return 0;
+      let score = 0;
+      if (data.coreConcern === 'trust') score += 35;
+      if (data.assets && data.assets.highNet) score += 25;
+      if (data.purchaseIntention === 'high') score += 20;
+      if (data.assets && data.assets.financial) score += 10;
+      return score;
+    }
+  }
+};
+
+// KYC字段 → 画像匹配
+function detectProfileFromKYC(data) {
+  if (!data) return null;
+  let best = { key: null, score: 0 };
+  for (const [key, profile] of Object.entries(PROFILES)) {
+    if (typeof profile.kycMatch === 'function') {
+      const s = profile.kycMatch(data);
+      if (s > best.score) { best = { key, score: s }; }
+    }
+  }
+  return best.score > 20 ? best.key : null;
+}
+
+// ===== Tab switching =====
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.tab-btn[onclick*="${tab}"]`).classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById('cardOutput').classList.remove('show');
+}
+
+// ===== Generate Action Card =====
+function buildActionCard(name, profileKey, extraInfo) {
+  const p = PROFILES[profileKey];
+  if (!p) return;
+  const info = extraInfo ? `<div style="margin-bottom:10px;font-size:13px;color:#666;background:#F9F9F9;padding:8px 12px;border-radius:6px">📝 补充信息：${escapeHtml(extraInfo)}</div>` : '';
+
+  document.getElementById('cardBadge').textContent = `${p.label} · ${p.subtitle}`;
+
+  const html = `
+    <!-- 客户画像 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">🎯</span> 客户一句话画像</div>
+      <div class="card-text">
+        <strong>${escapeHtml(name)}</strong> 是典型的<strong>${p.label}</strong>客户。
+        ${p.traits.map(t => '▸ ' + t).join(' · ')}
+      </div>
+    </div>
+
+    <!-- 核心痛点 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">💡</span> 客户内心真正担心的</div>
+      <div class="card-highlight">
+        <span class="label">核心痛点：${p.corePain}</span>
+        ${p.painDepth}
+      </div>
+      <div style="margin-top:8px;font-size:13px;color:#555;background:#F0F4FF;padding:10px 12px;border-radius:6px;border-left:3px solid var(--deep-blue)">
+        💬 ${p.depthNote}
+      </div>
+    </div>
+
+    <!-- 本次拜访目标 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">🎯</span> 本次拜访目标</div>
+      <div class="card-text"><strong>成功标准：</strong>${p.successCriteria}</div>
+    </div>
+
+    <!-- 推荐产品 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">📦</span> 推荐匹配产品</div>
+      ${p.productMatch.map(m => `
+        <div style="margin-bottom:8px;padding:10px 12px;background:#F0F4FF;border-radius:6px">
+          <div style="font-weight:700;color:var(--deep-blue);font-size:14px">${m.product}</div>
+          <div style="font-size:13px;color:#555;margin-top:2px">${m.reason}</div>
+          <div style="font-size:12px;color:var(--orange);margin-top:4px">适用场景：${m.scene}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- 预判异议 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">⚠️</span> 客户大概率会这么说（预判前3大异议）</div>
+      ${p.objections.map(o => `
+        <div class="card-objection">
+          <div class="q">❝ ${o.q}</div>
+          <div class="a">→ ${o.a}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- 开篇话术 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">🗣️</span> 开篇话术（选一个，不要一上来讲产品）</div>
+      ${p.openingAngles.map((o, i) => `
+        <div style="margin-bottom:6px;padding:8px 12px;background:${i%2===0?'#F9F9F9':'#fff'};border-radius:6px;border-left:3px solid var(--orange)">
+          <div style="font-size:12px;color:var(--gray);margin-bottom:2px">【切入：${o.trigger}】</div>
+          <div style="font-size:14px;color:#333">${o.text}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- 物料清单 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">📎</span> 必带物料清单</div>
+      <ul class="card-list">
+        ${p.materials.map(m => `<li class="checkable">${m}</li>`).join('')}
+      </ul>
+      <div style="font-size:12px;color:var(--gray);margin-top:4px">☝️ 点击每一项可以标记为"已准备"</div>
+    </div>
+
+    <!-- 追访问题 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">🔄</span> 追访问题（如果今天没签单，下次见面第一句话）</div>
+      <div class="card-highlight">
+        💬 ${p.followUp}
+      </div>
+    </div>
+
+    <!-- 禁忌 -->
+    <div class="card-section">
+      <div class="card-section-title"><span class="icon">❌</span> 这些内容不要碰</div>
+      <div class="card-forbidden">
+        <span class="label">⚠️ 禁忌</span>
+        ${p.forbidden.join('<br>')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('cardBody').innerHTML = html;
+
+  // Add checklist toggle
+  document.querySelectorAll('.card-list li.checkable').forEach(li => {
+    li.addEventListener('click', function() {
+      this.classList.toggle('checked');
+    });
+  });
+
+  document.getElementById('cardOutput').classList.add('show');
+  document.getElementById('cardOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  const d = document.createElement('div');
+  d.textContent = text;
+  return d.innerHTML;
+}
+
+// ===== Quick mode =====
+function generateQuick() {
+  const name = document.getElementById('customerName').value.trim() || '客户';
+  const profile = document.getElementById('customerProfile').value;
+  const extra = document.getElementById('extraInfo').value.trim();
+
+  if (!profile) {
+    alert('请先选择客户画像类型');
+    document.getElementById('customerProfile').focus();
+    return;
+  }
+
+  buildActionCard(name, profile, extra);
+}
+
+// ===== KYC mode =====
+function generateFromKYC() {
+  const name = document.getElementById('kycName').value.trim();
+  if (!name) {
+    alert('请输入客户姓名');
+    document.getElementById('kycName').focus();
+    return;
+  }
+
+  // Collect KYC data
+  const kycData = {
+    age: parseInt(document.getElementById('kycAge').value) || 0,
+    family: {},
+    assets: {},
+    coreConcern: document.getElementById('kycConcern').value,
+    purchaseIntention: document.getElementById('kycIntention').value
+  };
+
+  const familyVal = document.getElementById('kycFamily').value;
+  if (familyVal === 'children') kycData.family.children = true;
+  if (familyVal === 'multiple') { kycData.family.children = true; kycData.family.childrenCount = 2; }
+  if (familyVal === 'abroad') { kycData.family.children = true; kycData.family.abroad = true; }
+
+  document.querySelectorAll('.kyc-chips:checked').forEach(cb => {
+    kycData.assets[cb.value] = true;
+  });
+
+  // Check JSON paste
+  const jsonStr = document.getElementById('kycJson').value.trim();
+  if (jsonStr) {
+    try {
+      const parsed = JSON.parse(jsonStr);
+      Object.assign(kycData, parsed);
+      document.getElementById('kycResult').textContent = '✅ KYC数据解析成功！已合并到下方参数。';
+      document.getElementById('kycResult').classList.add('show');
+    } catch(e) {
+      document.getElementById('kycResult').textContent = '❌ JSON解析失败：' + e.message + '，请检查格式';
+      document.getElementById('kycResult').classList.add('show');
+      document.getElementById('kycResult').style.background = '#FFEBEE';
+      document.getElementById('kycResult').style.color = '#C0392B';
+      return;
+    }
+  }
+
+  // Auto-detect profile
+  const detectedProfile = detectProfileFromKYC(kycData);
+  const profileKey = detectedProfile || 'entrepreneur'; // 默认企业主
+
+  const profile = PROFILES[profileKey];
+  const extraInfo = `KYC分析结果：${profile.label}画像（自动匹配度${detectedProfile?'高':'中'}) · 核心关切：${document.querySelector('#kycConcern option:checked').textContent || '未指定'} · 购买意愿：${document.querySelector('#kycIntention option:checked').textContent || '未指定'}`;
+
+  buildActionCard(name, profileKey, extraInfo);
+}
+
+// ===== Share via WeChat =====
+function shareViaWeChat() {
+  const card = document.getElementById('cardBody');
+  const text = card ? card.innerText.substring(0, 500) + '……' : '访前行动卡';
+  // Copy text to clipboard for WeChat sharing
+  copyToClipboard();
+  alert('✅ 内容已复制到剪贴板！\n\n发送方法：\n1. 打开微信\n2. 粘贴到聊天框发送\n\n如果对方是长图模式，建议截图后发送。');
+}
+
+// ===== Copy to clipboard =====
+function copyToClipboard() {
+  const card = document.getElementById('cardBody');
+  if (!card) return;
+  const text = `📋 访前行动卡\n` + card.innerText.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    alert('✅ 已复制到剪贴板！\n可以直接粘贴到微信发给业务员。');
+  }).catch(() => {
+    // Fallback for older browsers
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    alert('✅ 已复制到剪贴板！');
+  });
+}
+
+// ===== Enter key support =====
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    const active = document.querySelector('.tab-content.active');
+    if (active && active.id === 'tab-quick') generateQuick();
+    else if (active && active.id === 'tab-kyc') generateFromKYC();
+  }
+});
+
+// ===== Auto-demo on page load =====
+window.addEventListener('load', function() {
+  // Pre-fill demo data
+  document.getElementById('customerName').value = '张总';
+  document.getElementById('customerProfile').value = 'entrepreneur';
+  document.getElementById('extraInfo').value = '客户做制造业，50岁，有两个孩子，上次聊到企业债务问题';
+});
+</script>
+</body>
+</html>
