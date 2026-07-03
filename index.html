@@ -408,11 +408,19 @@ select optgroup option { font-weight: 400; color: #333; padding-left: 12px; }
             <option value="trustInterest">🏦 信托兴趣 — 家族信托 · 资产隔离</option>
             <option value="crossBorder">🌏 跨境需求 — 跨境资产 · 税务合规</option>
           </optgroup>
+          <optgroup label="━━━ 其他 ━━━">
+            <option value="other">✏️ 其他（请补充说明客户情况）</option>
+          </optgroup>
         </select>
       </div>
       <div class="form-group">
         <label>补充信息 <span class="hint">（可选：月收入、家庭情况、之前聊过什么）</span></label>
         <textarea id="extraInfo" placeholder="例：月薪6000，刚工作2年，存不住钱 / 老公做小生意，自己在家里带孩子……"></textarea>
+      </div>
+      <div id="otherProfileField" class="form-group" style="display:none">
+        <label>✏️ 补充客户情况 <span class="hint">（描述职业、收入、家庭、需求等，系统会帮您匹配最接近的画像）</span></label>
+        <textarea id="otherProfileDesc" placeholder="例：客户是个大学生还没毕业，想帮爸妈存一笔养老钱 / 客户是退休老师有退休金，想给孙子存一笔教育金……" rows="4"></textarea>
+        <div style="font-size:12px;color:#888;margin-top:4px">💡 描述越详细，匹配越精准。也可以只写个大概，系统自动归到最接近的画像。</div>
       </div>
       <button class="btn-primary" onclick="generateQuick()">🚀 生成行动卡</button>
     </div>
@@ -958,6 +966,36 @@ const PROFILES = {
       if (data.highNet) s += 15;
       return s;
     }
+  },
+
+  // ======================== 兜底通用 ========================
+  genericFallback: {
+    tier: '--',
+    label: '自定义',
+    subtitle: '通用画像',
+    color: '#78909C',
+    traits: ['根据客户描述匹配', '未找到完全匹配的画像', '使用通用话术模版'],
+    corePain: '根据补充信息，使用通用保险配置思路沟通',
+    painDepth: '每个客户的需求都是独特的。不管你是什么职业、什么收入、什么年龄——保险的核心逻辑就两个：存钱和抗风险。咱们先从您的情况出发，看看哪种方案最适合您。',
+    depthNote: '「很多人以为买保险是一件很复杂的事，其实不是——你只需要回答自己两个问题：第一，我现在最担心什么？第二，我希望将来的生活是什么样子？想清楚这两点，方案自然就有了。」',
+    productMatch: [
+      { product: '颐享天年快趸年金', reason: '适合大多数储蓄需求——资金安全、强制增值、灵活取用', scene: '通用储蓄' }
+    ],
+    openingAngles: [
+      { trigger: '聊现状', text: '「您现在的收入情况怎么样？每个月能存下钱吗？」' },
+      { trigger: '聊目标', text: '「最近有没有什么大的计划？买房、换工作、退休、还是给孩子存点钱？」' },
+      { trigger: '聊顾虑', text: '「您觉得现在最让您放心不下的事是什么？」' }
+    ],
+    objections: [
+      { q: '「我不需要保险」', a: '先别急着拒绝。保险不是让你多花钱，是帮你确定一件事——不管发生什么，你都能过得下去。你觉得你的情况，最怕什么？' },
+      { q: '「收益太低」', a: '收益不是保险唯一的价值。它帮你存住钱、给家人一个安心——这两样东西用收益率算不出来。' },
+      { q: '「我先看看」', a: '没问题。不如我们先算一下你现在每个月能存多少？存下来放哪？存多存少不重要，重要的是'开始存'。' }
+    ],
+    materials: ['年金现金价值演示表', '保费试算表', '一般异议处理话术单'],
+    successCriteria: '客户愿意说出一个真实需求或顾虑',
+    forbidden: ['不要硬套画像模板', '不要假设客户需求', '多问少说，让客户自己说出需求'],
+    followUp: '「上次聊到您的情况，后来有想到什么想了解的吗？」',
+    kycMatch: function() { return 0; }
   }
 };
 
@@ -976,6 +1014,42 @@ function detectProfileFromKYC(data) {
   }
   return best.score > 15 ? best.key : null;
 }
+
+// ===== 其他资料关键词匹配 =====
+function matchOtherToProfile(desc) {
+  const d = desc.toLowerCase();
+  const keywords = {
+    'newWorker': ['刚工作', '职场新人', '应届', '实习', '月薪3', '月薪5', '月光', '存不住', '工资', '打工', '刚毕业'],
+    'fulltimeMom': ['宝妈', '全职妈妈', '全职太太', '带孩子', '家庭主妇', '主妇', '没有收入', '无收入'],
+    'whiteCollar': ['白领', '上班族', '月薪', '攒钱', '工作几年', '想存钱', '长期', '积蓄'],
+    'youngFamily': ['孩子', '育儿', '教育', '宝宝', '小朋友', '小孩', '儿子', '女儿', '上学', '奶粉'],
+    'smallBiz': ['个体户', '做生意', '开店', '餐馆', '老板', '小生意', '淡季', '旺季', '门面'],
+    'midCareer': ['中年', '工薪', '社保', '40', '45', '50', '工龄', '退休金'],
+    'retirement': ['养老', '退休', '老年', '品质', '退休', '康养'],
+    'entrepreneur': ['企业主', '企业', '公司老板', '隔离', '资产保全', '债务', '家企'],
+    'inheritance': ['传承', '继承', '留给', '子女', '孩子', '受益人'],
+    'trustInterest': ['信托', '家族信托', '保险金信托'],
+    'crossBorder': ['跨境', '海外', '国外', '境外', '税务', 'CRS', '移民']
+  };
+  let best = { key: null, score: 0 };
+  for (const [key, kws] of Object.entries(keywords)) {
+    let score = 0;
+    for (const kw of kws) {
+      if (d.includes(kw)) score += 10;
+    }
+    if (score > best.score) { best = { key, score }; }
+  }
+  return best.score >= 10 ? best.key : null;
+}
+
+// ===== 选"其他"时显示输入框 =====
+document.getElementById('customerProfile').addEventListener('change', function() {
+  const field = document.getElementById('otherProfileField');
+  field.style.display = this.value === 'other' ? 'block' : 'none';
+  if (this.value === 'other') {
+    document.getElementById('otherProfileDesc').focus();
+  }
+});
 
 // ===== Tab switching =====
 function switchTab(tab) {
@@ -1112,6 +1186,30 @@ function generateQuick() {
   if (!profile) {
     alert('请先选择客户画像类型');
     document.getElementById('customerProfile').focus();
+    return;
+  }
+
+  // 处理"其他"选项
+  if (profile === 'other') {
+    const otherDesc = document.getElementById('otherProfileDesc').value.trim();
+    if (!otherDesc) {
+      alert('请补充客户情况描述，这样系统才能帮您匹配合适的画像');
+      document.getElementById('otherProfileDesc').focus();
+      return;
+    }
+
+    // 尝试关键词匹配
+    const matchedKey = matchOtherToProfile(otherDesc);
+    if (matchedKey && PROFILES[matchedKey]) {
+      const matched = PROFILES[matchedKey];
+      const combinedExtra = (extra ? extra + '\n' : '') + '（客户自述：' + otherDesc + ' → 系统匹配至' + matched.label + '画像）';
+      buildActionCard(name, matchedKey, combinedExtra);
+      return;
+    }
+
+    // 匹配不上 → 用兜底通用模板
+    const combinedExtra = (extra ? extra + '\n' : '') + '（客户自述：' + otherDesc + '）';
+    buildActionCard(name, 'genericFallback', combinedExtra);
     return;
   }
 
